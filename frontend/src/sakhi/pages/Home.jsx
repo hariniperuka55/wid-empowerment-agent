@@ -1,0 +1,38 @@
+import { useState } from 'react'
+import { ArrowRight, Coins, Landmark, MessageCircle, HandCoins } from 'lucide-react'
+import Header from '../components/Header'
+import Panel from '../components/Panel'
+import { getCopy } from '../copy'
+import '../home.css'
+
+const cards = [['find','schemes',Landmark], ['save','plan',Coins], ['check','check',HandCoins]]
+
+export default function Home() {
+  const [lang, setLang] = useState('en')
+  const [page, open] = useState(null)
+  const t = getCopy(lang)
+  return <div className="sakhi" lang={lang}>
+    <Header t={t} lang={lang} setLang={setLang} open={open}/>
+    <main>
+      <section className="hero">
+        <h1>{t.first}<em>{t.next}</em></h1>
+        <p>{t.description}</p>
+        <div className="actions">
+          <button onClick={() => open('schemes')}>{t.explore} <ArrowRight/></button>
+          <button onClick={() => open('chat')}><MessageCircle/> {t.chat}</button>
+        </div>
+      </section>
+      <section className="help">
+        <h2>{t.help}</h2>
+        <div className="cards">
+          {cards.map(([label, target, Icon]) =>
+            <button key={label} onClick={() => open(target)}>
+              <Icon size={40} strokeWidth={1.5}/>{t[label]}<ArrowRight size={21}/>
+            </button>)}
+        </div>
+      </section>
+    </main>
+    <button className="bubble" aria-label={t.chat} onClick={() => open('chat')}><MessageCircle size={27}/></button>
+    {page && <Panel t={t} page={page} open={open} close={() => open(null)}/>}
+  </div>
+}

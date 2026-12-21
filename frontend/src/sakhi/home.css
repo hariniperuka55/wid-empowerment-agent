@@ -1,0 +1,72 @@
+body {margin:0}
+.sakhi{--rust:#9b3019;--paper:#fff9f0;--edge:max(5vw,(100vw - 1420px)/2);font:17px/1.5 Arial,sans-serif;color:#33150f;background:var(--paper);min-height:100vh}
+.sakhi *{box-sizing:border-box}
+.sakhi :is(h1,h2,p){margin:0}
+.sakhi :is(button,input,select){font:inherit;background:none;border:0;padding:0;color:inherit}
+.sakhi button,.sakhi select{cursor:pointer}
+.sakhi button{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;transition:transform .2s,background .2s}
+.sakhi button:focus-visible{outline:3px solid #2585da;outline-offset:3px}
+.sakhi header,.sakhi nav,.sakhi .language,.sakhi .actions{display:flex;align-items:center;gap:2vw}
+.sakhi header{position:relative;z-index:2;padding:14px var(--edge);font-size:16px}
+.sakhi .brand{margin-right:auto;font:bold clamp(32px,3.5vw,54px)/1 Georgia,serif;color:var(--rust)}
+.sakhi .brand span{display:flex;position:relative;width:1em;height:.8em}
+.sakhi .brand i{position:absolute;left:35%;bottom:5%;width:32%;height:75%;border-radius:100% 0;background:#ad4326;transform:rotate(-45deg) translate(35%,-18%)}
+.sakhi .brand i:first-child{transform:rotate(-98deg) translate(0,-60%)}
+.sakhi .brand i:last-child{transform:rotate(8deg) translate(105%,0)}
+.sakhi nav{margin:auto}
+.sakhi nav button{padding:9px 0;border-bottom:3px solid transparent}
+.sakhi nav button:first-child,.sakhi nav button:hover{color:var(--rust);border-color:currentColor}
+.sakhi .language{gap:6px}
+.sakhi .solid,.sakhi .bubble{background:var(--rust);color:white;border-radius:9px;padding:10px 22px}
+.sakhi .menu{display:none}
+.sakhi .hero{background:linear-gradient(90deg,#360e08bb,transparent 68%),url('./assets/tailor.webp') center 20%/cover;min-height:clamp(480px,40vw,760px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:white;padding:4vw var(--edge)}
+.sakhi h1,.sakhi h2{font:bold clamp(58px,6.35vw,106px)/1.04 Georgia,serif;letter-spacing:-.035em}
+.sakhi h1 em{display:block;color:#ffc7a0}
+.sakhi .hero p{font-size:clamp(18px,1.65vw,27px);max-width:min(44vw,620px);margin:25px 0 35px;text-shadow:0 1px 6px #310f0b}
+.sakhi .actions{gap:16px;flex-wrap:wrap}
+.sakhi .actions button{padding:15px 24px;border-radius:12px;background:var(--paper);color:#36150d;font-size:clamp(17px,1.32vw,22px);border:2px solid var(--paper)}
+.sakhi .actions button+button{color:white;background:#31090066}
+.sakhi .help{padding:34px var(--edge) 104px}
+.sakhi h2{font-size:clamp(32px,3.25vw,54px);margin-bottom:24px}
+.sakhi .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sakhi .cards button,.sakhi .topic{background:#ffead9;padding:28px 6%;gap:16px;border-radius:16px;font-size:clamp(17px,1.5vw,24px);text-align:left;justify-content:flex-start}
+.sakhi svg{flex-shrink:0}
+.sakhi .cards svg{color:var(--rust)}
+.sakhi .cards svg:last-child{margin-left:auto}
+.sakhi .bubble{position:fixed;bottom:18px;right:18px;padding:16px;border-radius:50%;box-shadow:0 5px 18px #45120033}
+.sakhi dialog{position:fixed;inset:0;margin:auto;width:min(430px,92vw);border:none;border-radius:20px;padding:32px;color:#35150c;background:var(--paper)}
+.sakhi dialog::backdrop{background:#20090088}
+.sakhi dialog h2{font-size:30px;padding-right:28px}
+.sakhi .dismiss{position:absolute;right:14px;top:14px;padding:8px}
+.sakhi dialog :is(input,output,.topic){display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #cc957f;border-radius:10px;font-size:17px}
+.sakhi dialog output{background:#ffeada;font-weight:bold}
+.sakhi dialog ul{list-style:disc;padding-left:22px}
+.sakhi:not(:lang(en)) :is(h1,h2){line-height:1.4;letter-spacing:0}
+.sakhi:not(:lang(en)) h1{font-size:clamp(34px,4.6vw,78px)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.sakhi :is(.cards,.actions) button:hover,.sakhi .bubble:hover{transform:translateY(-3px);box-shadow:0 6px 16px #53190820}}
+@media(max-width:1000px){
+.sakhi nav{display:none}
+.sakhi nav.expanded{display:grid;position:absolute;top:100%;left:0;width:100%;padding:12px;background:var(--paper)}
+.sakhi .menu{display:flex;padding:7px}
+.sakhi .hero{background-position:65% top}
+.sakhi .cards button{gap:8px}
+.sakhi .cards svg:first-child{width:30px}
+}
+@media(max-width:760px){
+.sakhi header{padding:12px 4%;font-size:14px;gap:9px}
+.sakhi .brand{font-size:29px;gap:5px}
+.sakhi .solid{padding:9px 12px}
+.sakhi .language svg{display:none}
+.sakhi .hero{background:linear-gradient(0deg,#471308 0%,#471308 42%,transparent 75%),url('./assets/tailor.webp') 86% top/auto 60% no-repeat,#471308;min-height:0;padding:230px 5% 32px}
+.sakhi h1{font-size:clamp(38px,10vw,54px)}
+.sakhi .hero p{max-width:490px;margin:15px 0 22px;font-size:17px}
+.sakhi .actions{gap:10px}
+.sakhi .actions button{font-size:15px;padding:12px;gap:6px}
+.sakhi .actions svg{width:19px}
+.sakhi .cards{grid-template-columns:1fr;gap:12px}
+.sakhi .cards button{padding:18px;gap:15px}
+.sakhi .help{padding-top:25px}
+.sakhi .help h2{margin-bottom:16px}
+.sakhi .bubble{padding:12px;bottom:12px;right:12px}
+}
+@media(max-width:370px){.sakhi .brand span{display:none}.sakhi .actions button{font-size:14px;padding:10px 8px}.sakhi header{gap:5px}}
