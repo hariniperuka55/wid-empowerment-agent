@@ -1,0 +1,21 @@
+.sakhi .why-sakhi {
+  display: grid;
+  grid-template-columns: minmax(0, 410px) minmax(0, 560px);
+  justify-content: center;
+  gap: clamp(42px, 7vw, 110px);
+  align-items: center;
+  padding: clamp(48px, 6vw, 90px) var(--edge);
+  background: var(--paper);
+}
+.sakhi .why-sakhi img { display: block; width: 100%; height: auto; border-radius: 26px; }
+.sakhi .why-sakhi ul { padding: 0; margin: 32px 0; display: grid; gap: 20px; list-style: none; }
+.sakhi .why-sakhi li { display: flex; gap: 14px; align-items: flex-start; font-size: clamp(17px, 1.5vw, 22px); }
+.sakhi .why-sakhi li svg { color: var(--rust); margin-top: .15em; }
+.sakhi .why-sakhi button.solid { padding: 14px 28px; font-size: 19px; }
+.sakhi .why-sakhi button:hover { background: #76220f; }
+@media (max-width: 760px) {
+  .sakhi .why-sakhi { grid-template-columns: minmax(0, 420px); gap: 30px; }
+  .sakhi .why-sakhi img { max-width: 300px; margin: auto; }
+  .sakhi .why-sakhi ul { gap: 15px; margin: 22px 0; }
+  .sakhi .why-sakhi button.solid { width: 100%; }
+}
