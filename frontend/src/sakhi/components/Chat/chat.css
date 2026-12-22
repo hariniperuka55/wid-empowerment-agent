@@ -1,0 +1,41 @@
+.sakhi dialog.sc {
+  position:fixed; inset:0; width:100%; max-width:none; height:100vh; height:100dvh;
+  max-height:none; padding:0; margin:0; border:none; border-radius:0;
+  color:#401c13; background:#fffaf4; overflow:hidden;
+}
+.sakhi .sc[open]{display:flex;flex-direction:column}
+.sakhi .sc-top {display:flex;align-items:center;gap:14px;padding:12px 4%;border-bottom:1px solid #eed7c8;background:#fff8ee}
+.sakhi .sc-top strong {font:bold 32px Georgia,serif;color:var(--rust);margin-right:auto}
+.sakhi .sc-top button,.sakhi .sc form button {width:44px;height:44px;border-radius:50%;flex:none;color:var(--rust)}
+.sakhi .sc-top select {border:1px solid #d5ad97;border-radius:12px;padding:8px;font-size:16px}
+.sakhi .sc-feed {flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:24px 5%}
+.sakhi .sc-intro {width:min(100%,510px);margin:auto;text-align:center}
+.sakhi .sc-intro img{display:block;margin:0 auto 20px;border-radius:15px}
+.sakhi .sc-intro h2{font-size:clamp(30px,4vw,50px);margin-bottom:30px}
+.sakhi .sc-intro button {width:100%;padding:18px 20px;gap:16px;text-align:left;justify-content:flex-start;margin:12px 0;background:#ffe9d8;border-radius:15px;font-size:18px}
+.sakhi .sc-intro button:hover,.sakhi .sc-top button:hover{background:#ffdfc6}
+.sakhi .sc-intro svg {color:var(--rust)}
+.sakhi .sc-intro svg:last-child{margin-left:auto}
+.sakhi .sc-log {display:flex;flex-direction:column;gap:18px;width:min(100%,760px);margin:0 auto}
+.sakhi .sc-log p {max-width:85%;padding:13px 18px;overflow-wrap:anywhere;white-space:pre-wrap}
+.sakhi .sc-you {align-self:flex-end;background:var(--rust);color:white;border-radius:20px 20px 4px 20px}
+.sakhi .sc-answer {align-self:flex-start;background:#ffebdc;border-radius:20px 20px 20px 4px}
+.sakhi .sc-end {padding:12px 5% max(12px,env(safe-area-inset-bottom));text-align:center;color:#795042}
+.sakhi .sc form {margin:0 auto 6px;display:flex;align-items:center;gap:10px;max-width:760px;border:1px solid #cca48d;background:white;border-radius:36px;padding:7px 8px 7px 20px}
+.sakhi .sc form:focus-within{outline:2px solid #ad4326}
+.sakhi dialog.sc form input {flex:1;width:auto;min-width:0;margin:0;padding:5px 0;border:0;outline:none;color:#38170c}
+.sakhi .sc form button {background:var(--rust);color:white}
+.sakhi .sc button:disabled {opacity:.55;cursor:default}
+@media(prefers-reduced-motion:no-preference){
+ .sakhi .sc-wait{animation:scPulse .45s alternate infinite}
+ @keyframes scPulse{to{opacity:.45}}
+}
+@media(max-width:520px){
+ .sakhi .sc-top{gap:5px;padding:8px 2%}
+ .sakhi .sc-top strong{font-size:26px}
+ .sakhi .sc-intro button{font-size:16px;padding:15px;gap:10px}
+ .sakhi .sc-intro img{width:52px}
+}
+.sakhi .sc-intro { overflow-wrap:anywhere; min-width:0 }
+.sakhi .sc:not(:lang(en)) .sc-intro h2 { font-size:clamp(22px,4vw,40px);letter-spacing:normal;line-height:1.55 }
+.sakhi .sc-top select {min-width:0;max-width:35%}

@@ -8,6 +8,7 @@ import HowItWorks from '../components/HowItWorks'
 import WhySakhi from '../components/WhySakhi'
 import FAQ from '../components/FAQ'
 import Footer from '../components/Footer'
+import Chat from '../components/Chat'
 
 const cards = [['find', 'schemes', Landmark], ['save', 'plan', Coins], ['check', 'check', HandCoins]]
 
@@ -46,6 +47,21 @@ export default function Home() {
       open={open}
     />
     <button className="bubble" aria-label={t.chat} onClick={() => open('chat')}><MessageCircle size={27} /></button>
-    {page && <Panel t={t} page={page} open={open} close={() => open(null)} />}
+    <Chat
+      visible={page === 'chat'}
+      close={() => open(null)}
+      lang={lang}
+      setLang={setLang}
+      t={t}
+    />
+
+    {page && page !== 'chat' && (
+      <Panel
+        t={t}
+        page={page}
+        open={open}
+        close={() => open(null)}
+      />
+    )}
   </div>
 }
