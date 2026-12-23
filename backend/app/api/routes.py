@@ -1,5 +1,8 @@
 from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+from app.db.session import get_db
 from app.auth.deps import current_user, make_mock_token
 from app.mock_data import CHECKLIST_STEPS, SCHEMES
 from app.schemas import (Card, ChatRequest, ChatResponse, Checklist, Citation, ConsentRequest,
@@ -19,6 +22,12 @@ MOCK_OTP = "123456"
 @router.get("/health", tags=["system"])
 def health():
     return {"status": "ok"}
+
+
+@router.get("/health/db", tags=["system"])
+def health_db(db: Session = Depends(get_db)):
+    db.execute(text("SELECT 1"))
+    return {"database": "ok"}
 
 
 # ---- auth ----
