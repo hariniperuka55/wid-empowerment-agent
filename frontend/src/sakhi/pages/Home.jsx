@@ -9,6 +9,7 @@ import WhySakhi from '../components/WhySakhi'
 import FAQ from '../components/FAQ'
 import Footer from '../components/Footer'
 import Chat from '../components/Chat'
+import Login from '../components/Dashboard'
 
 const cards = [['find', 'schemes', Landmark], ['save', 'plan', Coins], ['check', 'check', HandCoins]]
 
@@ -55,7 +56,14 @@ export default function Home() {
       t={t}
     />
 
-    {page && page !== 'chat' && (
+    {page === 'login' && (
+      <Login
+        lang={lang}
+        close={() => open(null)}
+      />
+    )}
+
+    {page && page !== 'chat' && page !== 'login' && (
       <Panel
         t={t}
         page={page}
