@@ -35,16 +35,16 @@ const content = {
     }
 }
 
-export default function Footer({ t, lang, setLang, open }) {
+export default function Footer({ t, lang, setLang, open, onScrollFaq }) {
 
     const f = content[lang] || content.en
 
     function scrollTop() {
-        window.scrollTo(0, 0)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
     function scrollFAQ() {
-        document.getElementById('faq')?.scrollIntoView()
+        if (onScrollFaq) onScrollFaq()
     }
 
     return (
@@ -63,15 +63,15 @@ export default function Footer({ t, lang, setLang, open }) {
                 <div className="footer-column">
                     <h3>{f.links}</h3>
 
-                    <button onClick={scrollTop}>
+                    <button type="button" onClick={scrollTop}>
                         {t.home}
                     </button>
 
-                    <button onClick={() => open('about')}>
+                    <button type="button" onClick={() => open('about')}>
                         {t.about}
                     </button>
 
-                    <button onClick={scrollFAQ}>
+                    <button type="button" onClick={scrollFAQ}>
                         {f.faq}
                     </button>
                 </div>
@@ -79,15 +79,15 @@ export default function Footer({ t, lang, setLang, open }) {
                 <div className="footer-column">
                     <h3>{f.services}</h3>
 
-                    <button onClick={() => open('schemes')}>
+                    <button type="button" onClick={() => open('schemes')}>
                         {t.schemes}
                     </button>
 
-                    <button onClick={() => open('plan')}>
+                    <button type="button" onClick={() => open('plan')}>
                         {t.plan}
                     </button>
 
-                    <button onClick={() => open('chat')}>
+                    <button type="button" onClick={() => open('chat')}>
                         {t.chat}
                     </button>
                 </div>
@@ -95,15 +95,15 @@ export default function Footer({ t, lang, setLang, open }) {
                 <div className="footer-column">
                     <h3>{f.language}</h3>
 
-                    <button onClick={() => setLang('en')}>
+                    <button type="button" onClick={() => setLang('en')}>
                         English
                     </button>
 
-                    <button onClick={() => setLang('te')}>
+                    <button type="button" onClick={() => setLang('te')}>
                         తెలుగు
                     </button>
 
-                    <button onClick={() => setLang('hi')}>
+                    <button type="button" onClick={() => setLang('hi')}>
                         हिन्दी
                     </button>
                 </div>
@@ -120,7 +120,7 @@ export default function Footer({ t, lang, setLang, open }) {
                     © {new Date().getFullYear()} Sakhi. {f.rights}
                 </p>
 
-                <button onClick={scrollTop}>
+                <button type="button" onClick={scrollTop}>
                     <ArrowUp size={18} />
                     {f.top}
                 </button>

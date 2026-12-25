@@ -9,7 +9,7 @@ export default function Profile({lang, close, onAccept, initial}) {
   const [editing, setEditing] = useState(false)
   const heading = useRef(null)
   const i = ({en:0, te:1, hi:2})[lang] ?? 0
-  const label = n => words[n][i]
+  const label = n => words[n][i] ?? words[n][0]
 
   useEffect(() => {
     if (!heading.current) return
@@ -21,7 +21,7 @@ export default function Profile({lang, close, onAccept, initial}) {
 
   function goNext(event) {
     event.preventDefault()
-    if (page === 3) return onAccept({...values, name: values.name.trim(), custom:values.goal==='Custom goal' ? values.custom.trim() : ''})
+    if (page === 3) return onAccept({ ...values, name: (values.name || '').trim(), custom: values.goal === 'Custom goal' ? (values.custom || '').trim() : '' })
     setPage(editing ? 3 : page + 1)
     setEditing(false)
   }

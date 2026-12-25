@@ -1,34 +1,216 @@
-.sd aside.ask-active button:first-of-type{background:transparent;color:white}
-.sd aside.ask-active button[data-action=chat]{background:#ffd2ae;color:#852406}
-.ask{display:flex;flex-direction:column;height:calc(100dvh - 120px);min-height:520px;max-width:980px;margin:auto;border-top:1px solid #ead7c7}
-.ask-bar,.ask-actions,.ask form{display:flex;align-items:center;gap:10px}
-.ask-bar{justify-content:space-between;padding:13px 4px;color:#893316;font-weight:bold;flex-wrap:wrap}
-.ask-bar button:disabled{opacity:.55}
-.ask-feed{flex:1;overflow:auto;min-height:160px;padding:0 6px 16px;overscroll-behavior:contain}
-.ask-welcome{text-align:center;background:radial-gradient(circle at 0 120%,#ffd0ad 15%,transparent 15.2%),radial-gradient(circle at 100% -15%,#ffd0ad 17%,transparent 17.2%),#ffe6d2;padding:22px;border-radius:20px;margin-bottom:14px}
-.ask-welcome img{display:block;margin:0 auto 8px}
-.sakhi .ask h2{font:700 31px Georgia,serif;padding:0;margin:0 0 6px}
-.sakhi .ask p{line-height:1.52;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.ask-turn{display:flex;flex-direction:column;align-items:start;gap:12px;margin-top:18px}
-.sakhi .ask-turn>p{align-self:end;color:white;background:#963215;padding:12px 18px;border-radius:20px 20px 4px 20px;max-width:85%}
-.ask-turn>div{max-width:88%;padding:14px 18px;background:#fffdf9;border:1px solid #e7d7c7;border-radius:20px 20px 20px 4px}
-.ask-turn b{color:#973315;display:block;margin-bottom:6px}
-.sakhi .ask-turn button{margin-top:12px;background:#edf0d8;color:#474f1b;border-radius:9px;padding:9px 15px}
-.ask-actions{flex-wrap:wrap;padding:13px 0}
-.sakhi .ask-actions button{color:#852906;font-size:14px;gap:7px;border:1px solid #dab69e;border-radius:21px;padding:10px 13px}
-.ask-actions button:hover{background:#ffe4ce}
-.ask form{background:white;border:1px solid #cb9d81;border-radius:18px;padding:7px 10px 7px 18px}
-.ask form:focus-within{outline:2px solid #963215}
-.sakhi .ask form input{min-width:0;flex:1;border:none;margin:0;padding:7px 0;outline:none}
-.sakhi .ask form button{width:44px;height:44px;border-radius:50%;background:#973215;color:white;flex:none}
-.sakhi .ask form button:disabled{opacity:.55}
-.sakhi .ask-note{text-align:center;font-size:14px;margin-top:8px;color:#704934}
-@media(max-width:700px){
-.ask{height:calc(100dvh - 143px);min-height:490px}
-.ask-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.sakhi .ask-actions button{padding:7px 5px;font-size:13px;border-radius:12px;min-height:42px}
-.ask-actions svg{display:none}
-.ask-welcome{padding:12px}.ask-welcome img{display:none}
-.sakhi .ask h2{font-size:23px}.ask-feed{padding:0 0 8px}
-.sakhi .ask-note{font-size:12px}
+.ask {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  border-top: 1px solid #ead7c7;
+}
+
+.ask-bar,
+.ask-actions,
+.ask form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ask-bar {
+  justify-content: space-between;
+  padding: 12px 4px;
+  color: #893316;
+  font-weight: bold;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.ask-bar button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ask-feed {
+  flex: 1;
+  overflow: auto;
+  min-height: 120px;
+  padding: 0 6px 16px;
+  overscroll-behavior: contain;
+}
+
+.ask-welcome {
+  text-align: center;
+  background: radial-gradient(circle at 0 120%, #ffd0ad 15%, transparent 15.2%),
+    radial-gradient(circle at 100% -15%, #ffd0ad 17%, transparent 17.2%), #ffe6d2;
+  padding: 22px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.ask-welcome img {
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.sakhi .ask h2 {
+  font: 700 31px Georgia, serif;
+  padding: 0;
+  margin: 0 0 6px;
+  color: #33150f;
+}
+
+.sakhi .ask p {
+  line-height: 1.52;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ask-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.sakhi .ask-turn > p {
+  align-self: end;
+  color: white;
+  background: #963215;
+  padding: 12px 18px;
+  border-radius: 20px 20px 4px 20px;
+  max-width: 85%;
+}
+
+.ask-turn > div {
+  max-width: 88%;
+  padding: 14px 18px;
+  background: #fffdf9;
+  border: 1px solid #e7d7c7;
+  border-radius: 20px 20px 20px 4px;
+  color: #3b1910;
+}
+
+.ask-turn b {
+  color: #973315;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.sakhi .ask-turn button {
+  margin-top: 12px;
+  background: #edf0d8;
+  color: #3f4f1c;
+  border-radius: 9px;
+  padding: 9px 15px;
+}
+
+.ask-actions {
+  flex-wrap: wrap;
+  padding: 10px 0;
+  flex-shrink: 0;
+}
+
+.sakhi .ask-actions button {
+  color: #852906;
+  font-size: 14px;
+  gap: 7px;
+  border: 1px solid #dab69e;
+  border-radius: 21px;
+  padding: 10px 13px;
+}
+
+.ask-actions button:hover {
+  background: #ffe4ce;
+}
+
+.ask form {
+  background: white;
+  border: 1px solid #cb9d81;
+  border-radius: 18px;
+  padding: 7px 10px 7px 18px;
+  flex-shrink: 0;
+}
+
+.ask form:focus-within {
+  outline: 2px solid #963215;
+}
+
+.sakhi .ask form input {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  margin: 0;
+  padding: 7px 0;
+  outline: none;
+  color: #38170c;
+  background: transparent;
+}
+
+.sakhi .ask form button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #973215;
+  color: white;
+  flex: none;
+}
+
+.sakhi .ask form button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.sakhi .ask-note {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 8px;
+  color: #704934;
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .ask-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .sakhi .ask-actions button {
+    padding: 8px 6px;
+    font-size: 13px;
+    border-radius: 12px;
+    min-height: 42px;
+  }
+
+  .ask-actions svg {
+    display: none;
+  }
+
+  .ask-welcome {
+    padding: 12px;
+  }
+
+  .ask-welcome img {
+    display: none;
+  }
+
+  .sakhi .ask h2 {
+    font-size: 22px;
+  }
+
+  .ask-feed {
+    padding: 0 0 8px;
+  }
+
+  .sakhi .ask-note {
+    font-size: 12px;
+  }
+
+  .sakhi .ask-turn > p,
+  .ask-turn > div {
+    max-width: 94%;
+  }
 }

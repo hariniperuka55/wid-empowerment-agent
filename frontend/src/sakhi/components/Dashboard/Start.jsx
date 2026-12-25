@@ -20,11 +20,12 @@ export default function Start({ lang, close, finish }) {
 
   useEffect(() => {
     const node = modal.current
+    if (!node) return
     const previous = document.body.style.overflow
     node.showModal()
     document.body.style.overflow = 'hidden'
     return () => {
-      node.close()
+      if (node.open) node.close()
       document.body.style.overflow = previous
     }
   }, [])
@@ -45,7 +46,7 @@ export default function Start({ lang, close, finish }) {
   }
 
   return (
-    <dialog className="sakhi-login" ref={modal} onCancel={close} aria-labelledby="sl-title" lang={lang}>
+    <dialog className="sakhi-login" ref={modal} onCancel={e => { e.preventDefault(); close() }} aria-labelledby="sl-title" lang={lang}>
       <div className="sl-layout">
         <img className="sl-art" src={image} alt="" />
         <div className="sl-body">
@@ -61,7 +62,7 @@ export default function Start({ lang, close, finish }) {
                   setError(false)
                   setStep(0)
                 }}>{text.edit}</button>
-                <p className="sl-code">{text.hint} <strong>{DEMO_CODE}</strong></p>
+                <p className="sl-code" id="sl-note">{text.hint} <strong>{DEMO_CODE}</strong></p>
               </> : <p id="sl-note">{text.note}</p>}
               <label htmlFor="sl-field">{otp ? text.code : text.phone}</label>
               <div className="sl-number">

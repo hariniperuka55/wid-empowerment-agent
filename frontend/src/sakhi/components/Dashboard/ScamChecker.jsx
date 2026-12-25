@@ -36,11 +36,11 @@ export default function ScamChecker({L}){
     <div className="risk-grid">
       <section>
         <div className="risk-row"><strong>{count} / {questions.length} · {L('Answered','జవాబులు','जवाब')}</strong>
-          <button disabled={!count} onClick={()=>setAnswers({})}><RotateCcw size={16}/>{L('Start over','మళ్లీ మొదలు','फिर से शुरू करें')}</button></div>
+          <button type="button" disabled={!count} onClick={()=>setAnswers({})}><RotateCcw size={16}/>{L('Start over','మళ్లీ మొదలు','फिर से शुरू करें')}</button></div>
         <progress value={count} max={questions.length} aria-label={L('Progress','పురోగతి','प्रगति')}/>
         {questions.map(([question,tip],n)=><fieldset key={n}>
           <legend>{n+1}. {question}</legend>
-          <div className="risk-options">{choices.map((label,k)=><button key={k} aria-pressed={answers[n]===k}
+          <div className="risk-options">{choices.map((label,k)=><button type="button" key={k} aria-pressed={answers[n]===k}
             onClick={()=>setAnswers({...answers,[n]:k})}>{label}</button>)}</div>
           {answers[n]===0&&<strong className="risk-tip">{tip}</strong>}
         </fieldset>)}

@@ -60,7 +60,7 @@ const headings = {
     hi: 'अक्सर पूछे जाने वाले सवाल'
 }
 
-export default function FAQ({ lang }) {
+export default function FAQ({ lang, sectionRef }) {
     const [active, setActive] = useState(null)
 
     const questions = faqs[lang] || faqs.en
@@ -70,7 +70,7 @@ export default function FAQ({ lang }) {
     }
 
     return (
-        <section className="faq-section" id="faq">
+        <section className="faq-section" id="faq" ref={sectionRef}>
 
             <h2>{headings[lang] || headings.en}</h2>
 
@@ -82,6 +82,7 @@ export default function FAQ({ lang }) {
 
                         <h3>
                             <button
+                                type="button"
                                 className="faq-question"
                                 onClick={() => toggle(index)}
                                 aria-expanded={active === index}

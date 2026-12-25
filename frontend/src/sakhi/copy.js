@@ -73,10 +73,16 @@ const rows = {
   total: ['Total without interest', 'వడ్డీ లేకుండా మొత్తం', 'बिना ब्याज के कुल राशि'],
   close: ['Close', 'మూసివేయండి', 'बंद करें'],
   language: ['Language', 'భాష', 'भाषा'],
-  menu: ['Menu', 'మెనూ', 'मेन्यू']
+  menu: ['Menu', 'మెనూ', 'मेन्यू'],
+  pageTitle: [
+    'Sakhi | Your Financial Companion',
+    'సఖి | మీ ఆర్థిక సహచరి',
+    'सखी | आपकी आर्थिक साथी'
+  ]
 }
 export const languages = { en: 'English', te: 'తెలుగు', hi: 'हिन्दी' }
 export function getCopy(language) {
-  const index = Object.keys(languages).indexOf(language)
-  return Object.fromEntries(Object.entries(rows).map(([key, values]) => [key, values[index]]))
+  const found = Object.keys(languages).indexOf(language)
+  const index = found >= 0 ? found : 0
+  return Object.fromEntries(Object.entries(rows).map(([key, values]) => [key, values[index] ?? values[0]]))
 }

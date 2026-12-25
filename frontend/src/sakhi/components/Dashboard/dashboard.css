@@ -1,53 +1,429 @@
-.sakhi dialog.sd{padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;background:#fff9f2}
-.sd-wrap{height:100%;display:flex;overflow-wrap:anywhere}
-.sd aside{width:clamp(215px,19vw,300px);background:linear-gradient(150deg,#ae3715,#782008);color:white;display:flex;flex-direction:column;gap:6px;padding:22px 15px;overflow:auto}
-.sd.flipped aside{display:none}
-.sd-brand,.sd-top strong,.sd-title,.sd-banner [role=heading]{font:700 32px/1.2 Georgia,serif}
-.sd-brand{display:flex;align-items:center;gap:9px;font-size:37px;padding:0 10px 24px;margin-bottom:10px;border-bottom:1px solid #ffffff55}
-.sd-brand img{width:39px;filter:brightness(0) invert(1)}
-.sakhi .sd aside button{flex-shrink:0;justify-content:start;gap:13px;padding:14px;border-radius:10px;font-weight:500;text-align:left}
-.sd aside button:nth-last-child(2){margin-top:auto}
-.sd aside button:hover,.sd aside button:first-of-type{background:#ffd3b1;color:#802306}
-.sd-main{flex:1;min-width:0;overflow:auto;padding:0 clamp(14px,2.3vw,44px) 28px}
-.sd-top,.sd-title,.sd-top label,.sd-balance,.sd-tasks label{display:flex;align-items:center;gap:12px}
-.sd-top{min-height:84px}
-.sd-top strong{margin-right:auto;font-size:clamp(22px,2.6vw,44px)}
-.sd small{font:bold 14px Arial;color:#922a10;background:#ffe2cd;padding:7px 10px;border-radius:7px;white-space:nowrap}
-.sd-top label{border:1px solid #e6cabb;padding:6px 10px;border-radius:8px;gap:6px}
-.sd-top select{background:transparent;border:none;color:inherit;font:inherit}
-.sakhi .sd-top button:last-child{border-radius:50%;background:#962909;color:white;width:38px;height:38px}
-.sd-banner{background:linear-gradient(90deg,#ffd0ab 32%,transparent 48%),url('./people.webp') right center/64% auto no-repeat,#ffd0ab;border-radius:18px;padding:4% 60% 4% 4%;min-height:24vw;display:flex;flex-direction:column;align-items:start;justify-content:center}
-.sd-banner [role=heading]{font-size:clamp(30px,3.55vw,70px);letter-spacing:-.035em}
-.sakhi .sd-banner p{font-size:18px;margin:9px 0 24px;line-height:1.5}
-.sd-pair,.sd-interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 26px}
-.sd-pair section{padding:20px;border:1px solid #e6d6c7;border-radius:15px;background:#fffcf7}
-.sd-title{justify-content:space-between;font-size:clamp(23px,2vw,36px)}
-.sd-title button,.sd-interests svg{color:#a63312}
-.sd-balance{gap:6%;margin-top:18px;line-height:1.75}
-.sd-balance>div:first-child{background:conic-gradient(#ac3614 var(--progress),#f9d2bf 0);border-radius:50%;width:min(38%,158px);aspect-ratio:1;flex:none;display:grid;place-items:center}
-.sd-balance>div:first-child b{width:76%;height:76%;background:#fffcf7;border-radius:50%;display:grid;place-items:center;font-size:clamp(18px,2vw,36px)}
-.sd-tasks{margin-top:14px}
-.sd-tasks label{border-bottom:1px solid #efdfd3;padding:13px 10px;cursor:pointer}
-.sd-tasks label:has(:checked){background:#ffebdc;border-radius:9px}
-.sakhi dialog .sd-tasks input[type=checkbox]{width:21px;height:21px;accent-color:#a83111;margin:0;padding:0;flex:none}
-.sd-interests{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
-.sakhi .sd-interests button{background:#ffe0cf;padding:24px 16px;border-radius:12px;gap:12px;text-align:left;justify-content:start}
-.sd-interests svg{flex:none}
-.sd-interests svg:last-child{margin-left:auto}
-.sakhi .sd-interests button:nth-child(2){background:#e9ebcf}
-.sd-interests button:nth-child(2) svg{color:#545b21}
-.sakhi .sd-interests button:last-child{background:#ffe5cd}
-.sakhi .sd-interests button:hover{box-shadow:inset 0 0 0 2px #a44925}
-.sakhi .sd-popup h2,.sakhi .sd-popup p{margin-bottom:18px}
-.sakhi dialog.sd-profile{width:min(550px,95vw)}
-.sd-profile .dismiss{z-index:2}
-@media(max-width:1050px){.sd-interests{gap:9px}.sd-banner{padding-right:54%}.sd-pair{gap:10px}.sd-pair section{padding:13px}.sd-top{gap:8px}}
-@media(max-width:800px){
-.sd aside{display:none}.sd.flipped aside{display:flex;width:100%}.sd.flipped .sd-main{display:none}
-.sd-top{min-height:68px}.sd-top label{padding:5px}.sd-top label svg{display:none}
-.sd-pair,.sd-interests{grid-template-columns:1fr}
-.sd-banner{padding:25px 20px 43%;background:linear-gradient(#ffd0ab 0%,transparent 18%) bottom/100% 43vw no-repeat,url('./people.webp') center bottom/100% auto no-repeat,#ffd0ab}
-.sakhi .sd-banner p{margin:6px 0 13px}
-.sd-balance>div:first-child{max-width:115px}
+.sakhi dialog.sd {
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  background: #fff9f2;
+  overflow: hidden;
 }
-@media(max-width:560px){.sd-top{flex-wrap:wrap;padding:10px 0}.sd-top strong{font-size:19px}.sd-top small{order:5;width:100%;text-align:center}.sd-top select{font-size:14px}.sakhi .sd-top button:last-child{height:30px;width:30px}}
+
+.sd-wrap {
+  height: 100%;
+  display: flex;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.sd aside {
+  width: clamp(215px, 19vw, 300px);
+  background: linear-gradient(150deg, #ae3715, #782008);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 15px;
+  overflow: auto;
+  flex-shrink: 0;
+}
+
+.sd.flipped aside {
+  display: none;
+}
+
+.sd-brand,
+.sd-top strong,
+.sd-title,
+.sd-banner h1 {
+  font: 700 32px/1.2 Georgia, serif;
+}
+
+.sd-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 37px;
+  padding: 0 10px 24px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ffffff55;
+}
+
+.sd-brand img {
+  width: 39px;
+  filter: brightness(0) invert(1);
+}
+
+.sakhi .sd aside button {
+  flex-shrink: 0;
+  justify-content: start;
+  gap: 13px;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  text-align: left;
+  color: #ffffff;
+}
+
+.sd aside button:nth-last-child(2) {
+  margin-top: auto;
+}
+
+.sakhi .sd aside button:hover,
+.sakhi .sd aside button[aria-current='page'],
+.sakhi .sd aside button.is-active {
+  background: #ffd3b1;
+  color: #802306;
+}
+
+.sd-main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 0 clamp(14px, 2.3vw, 44px) 28px;
+}
+
+.sd-main.is-chat {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.sd-top,
+.sd-title,
+.sd-top label,
+.sd-balance,
+.sd-tasks label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sd-top {
+  min-height: 84px;
+  flex-shrink: 0;
+}
+
+.sd-top strong {
+  margin-right: auto;
+  font-size: clamp(22px, 2.6vw, 44px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sd small {
+  font: bold 14px Arial, sans-serif;
+  color: #922a10;
+  background: #ffe2cd;
+  padding: 7px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+.sd-top label {
+  border: 1px solid #e6cabb;
+  padding: 6px 10px;
+  border-radius: 8px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sd-top select {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+}
+
+.sakhi .sd-top button:last-child {
+  border-radius: 50%;
+  background: #962909;
+  color: white;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.sd-banner {
+  background: linear-gradient(90deg, #ffd0ab 32%, transparent 48%),
+    url('./people.webp') right center/64% auto no-repeat, #ffd0ab;
+  border-radius: 18px;
+  padding: 4% 58% 4% 4%;
+  min-height: 24vw;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+
+.sakhi .sd-banner h1 {
+  font-size: clamp(30px, 3.55vw, 70px);
+  letter-spacing: -0.035em;
+  color: #33150f;
+}
+
+.sakhi .sd-banner p {
+  font-size: 18px;
+  margin: 9px 0 24px;
+  line-height: 1.5;
+  color: #401c13;
+}
+
+.sd-pair,
+.sd-interests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0 26px;
+}
+
+.sd-pair section {
+  padding: 20px;
+  border: 1px solid #e6d6c7;
+  border-radius: 15px;
+  background: #fffcf7;
+  min-width: 0;
+}
+
+.sd-title {
+  justify-content: space-between;
+  font-size: clamp(22px, 2vw, 34px);
+}
+
+.sd-title button,
+.sd-interests svg {
+  color: #a63312;
+}
+
+.sd-balance {
+  gap: 6%;
+  margin-top: 18px;
+  line-height: 1.65;
+}
+
+.sd-balance > div:first-child {
+  background: conic-gradient(#ac3614 var(--progress), #f9d2bf 0);
+  border-radius: 50%;
+  width: min(38%, 158px);
+  aspect-ratio: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.sd-balance > div:first-child b {
+  width: 76%;
+  height: 76%;
+  background: #fffcf7;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(18px, 2vw, 34px);
+}
+
+.sd-exceeded {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #edf0d8;
+  color: #3f4f1c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sd-tasks {
+  margin-top: 14px;
+}
+
+.sd-tasks label {
+  border-bottom: 1px solid #efdfd3;
+  padding: 13px 10px;
+  cursor: pointer;
+}
+
+.sd-tasks label:has(:checked) {
+  background: #ffebdc;
+  border-radius: 9px;
+}
+
+.sakhi dialog .sd-tasks input[type='checkbox'] {
+  width: 21px;
+  height: 21px;
+  accent-color: #a83111;
+  margin: 0;
+  padding: 0;
+  flex: none;
+}
+
+.sd-interests {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0;
+}
+
+.sakhi .sd-interests button {
+  background: #ffe0cf;
+  padding: 24px 16px;
+  border-radius: 12px;
+  gap: 12px;
+  text-align: left;
+  justify-content: start;
+  min-width: 0;
+}
+
+.sd-interests svg {
+  flex: none;
+}
+
+.sd-interests svg:last-child {
+  margin-left: auto;
+}
+
+.sakhi .sd-interests button:nth-child(2) {
+  background: #e9ebcf;
+}
+
+.sd-interests button:nth-child(2) svg {
+  color: #545b21;
+}
+
+.sakhi .sd-interests button:last-child {
+  background: #ffe5cd;
+}
+
+.sakhi .sd-interests button:hover {
+  box-shadow: inset 0 0 0 2px #a44925;
+}
+
+.sakhi .sd-popup h2,
+.sakhi .sd-popup p {
+  margin-bottom: 18px;
+}
+
+.sakhi .sd-popup .sd-form-error {
+  color: #9c1919;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 8px 0 12px;
+}
+
+.sakhi .sd-popup .sd-form-note {
+  color: #3f4f1c;
+  background: #edf0d8;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  margin: 8px 0 14px;
+}
+
+.sakhi dialog.sd-profile {
+  width: min(550px, 95vw);
+}
+
+.sd-profile .dismiss {
+  z-index: 2;
+}
+
+.sakhi .sd:not(:lang(en)) .sd-banner h1,
+.sakhi .sd:not(:lang(en)) .sd-top strong,
+.sakhi .sd:not(:lang(en)) .sd-title {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+@media (max-width: 1050px) {
+  .sd-interests {
+    gap: 9px;
+  }
+
+  .sd-banner {
+    padding-right: 54%;
+  }
+
+  .sd-pair {
+    gap: 10px;
+  }
+
+  .sd-pair section {
+    padding: 13px;
+  }
+
+  .sd-top {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 800px) {
+  .sd aside {
+    display: none;
+  }
+
+  .sd.flipped aside {
+    display: flex;
+    width: 100%;
+  }
+
+  .sd.flipped .sd-main {
+    display: none;
+  }
+
+  .sd-top {
+    min-height: 68px;
+  }
+
+  .sd-top label {
+    padding: 5px;
+  }
+
+  .sd-top label svg {
+    display: none;
+  }
+
+  .sd-pair,
+  .sd-interests {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sd-banner {
+    padding: 25px 20px 44%;
+    background: linear-gradient(#ffd0ab 0%, transparent 18%) bottom/100% 43vw no-repeat,
+      url('./people.webp') center bottom/100% auto no-repeat, #ffd0ab;
+  }
+
+  .sakhi .sd-banner p {
+    margin: 6px 0 13px;
+  }
+
+  .sd-balance > div:first-child {
+    max-width: 115px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sd-top {
+    flex-wrap: wrap;
+    padding: 10px 0;
+    gap: 8px;
+  }
+
+  .sd-top strong {
+    font-size: 20px;
+  }
+
+  .sd-top small {
+    order: 5;
+    width: 100%;
+    text-align: center;
+  }
+
+  .sd-top select {
+    font-size: 14px;
+  }
+
+  .sakhi .sd-top button:last-child {
+    height: 34px;
+    width: 34px;
+  }
+}

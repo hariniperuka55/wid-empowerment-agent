@@ -5,11 +5,12 @@ body {
 .sakhi {
     --rust: #9b3019;
     --paper: #fff9f0;
-    --edge: max(5vw, (100vw - 1420px)/2);
+    --edge: max(5vw, (100% - 1420px)/2);
     font: 17px/1.5 Arial, sans-serif;
     color: #33150f;
     background: var(--paper);
-    min-height: 100vh
+    min-height: 100vh;
+    overflow-x: clip
 }
 
 .sakhi * {
@@ -57,10 +58,13 @@ body {
 }
 
 .sakhi header {
-    position: relative;
-    z-index: 2;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     padding: 14px var(--edge);
-    font-size: 16px
+    font-size: 16px;
+    background: #fff9f0;
+    box-shadow: 0 2px 12px rgba(80, 30, 10, 0.08)
 }
 
 .sakhi .brand {
@@ -104,14 +108,20 @@ body {
     border-bottom: 3px solid transparent
 }
 
-.sakhi nav button:first-child,
+.sakhi nav button[aria-current="page"],
 .sakhi nav button:hover {
     color: var(--rust);
     border-color: currentColor
 }
 
 .sakhi .language {
-    gap: 6px
+    gap: 6px;
+    min-width: 0
+}
+
+.sakhi .language select {
+    min-width: 0;
+    max-width: 100%
 }
 
 .sakhi .solid,
@@ -175,7 +185,7 @@ body {
 }
 
 .sakhi .help {
-    padding: 34px var(--edge) 104px
+    padding: 34px var(--edge) 60px
 }
 
 .sakhi h2 {
@@ -216,6 +226,7 @@ body {
     position: fixed;
     bottom: 18px;
     right: 18px;
+    z-index: 900;
     padding: 16px;
     border-radius: 50%;
     box-shadow: 0 5px 18px #45120033
@@ -264,6 +275,13 @@ body {
     font-weight: bold
 }
 
+.sakhi dialog .panel-error {
+    color: #9c1919;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 6px 0 0
+}
+
 .sakhi dialog ul {
     list-style: disc;
     padding-left: 22px
@@ -298,8 +316,11 @@ body {
         top: 100%;
         left: 0;
         width: 100%;
-        padding: 12px;
-        background: var(--paper)
+        padding: 12px var(--edge) 16px;
+        background: var(--paper);
+        box-shadow: 0 8px 20px rgba(80, 30, 10, 0.14);
+        border-top: 1px solid #eed7c8;
+        gap: 4px
     }
 
     .sakhi .menu {
@@ -343,7 +364,7 @@ body {
     .sakhi .hero {
         background: linear-gradient(0deg, #471308 0%, #471308 42%, transparent 75%), url('./assets/tailor.webp') 86% top/auto 60% no-repeat, #471308;
         min-height: 0;
-        padding: 230px 5% 32px
+        padding: clamp(180px, 52vw, 240px) 5% 32px
     }
 
     .sakhi h1 {
@@ -381,7 +402,8 @@ body {
     }
 
     .sakhi .help {
-        padding-top: 25px
+        padding-top: 25px;
+        padding-bottom: 45px
     }
 
     .sakhi .help h2 {
@@ -396,8 +418,21 @@ body {
 }
 
 @media(max-width:370px) {
+    .sakhi .brand {
+        font-size: 24px
+    }
+
     .sakhi .brand span {
         display: none
+    }
+
+    .sakhi .solid {
+        padding: 8px 10px;
+        font-size: 13px
+    }
+
+    .sakhi .language select {
+        font-size: 13px
     }
 
     .sakhi .actions button {
@@ -406,17 +441,9 @@ body {
     }
 
     .sakhi header {
-        gap: 5px
+        gap: 5px;
+        padding: 10px 3%
     }
-}
-
-/* Sticky navigation bar */
-.sakhi header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: #fff9f0;
-    box-shadow: 0 2px 12px rgba(80, 30, 10, 0.08);
 }
 
 /* Smooth scrolling */
@@ -545,10 +572,6 @@ html {
 }
 
 /* How Sakhi Works */
-
-.sakhi .help {
-    padding-bottom: 60px;
-}
 
 .sakhi .how-it-works {
     padding: 80px var(--edge);

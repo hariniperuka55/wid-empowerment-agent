@@ -1,26 +1,170 @@
-.sd aside.risk-active button:first-of-type{color:white;background:transparent}
-.sd aside.risk-active button[data-action=check]{color:#852406;background:#ffd2ae}
-.risk{padding:4px 0 20px;line-height:1.42}
-.risk-intro,.risk-row,.risk-options,.risk h3,.risk-help a{display:flex;align-items:center;gap:10px}
-.risk svg{flex:none}
-.risk-intro{background:radial-gradient(circle at 95% 140%,#f7bf93 15%,transparent 15.3%),radial-gradient(circle at 95% 140%,#ffceaa 25%,transparent 25.3%),#ffe4cb;padding:20px 24px;gap:18px;border-radius:16px;color:#872b13}
-.sakhi .risk h2,.sakhi .risk h3{font:700 26px/1.25 Georgia,serif;margin:0;padding:0;color:#391b11}
-.sakhi .risk h3{font-size:23px}
-.sakhi .risk p{margin:10px 0 0;color:#594137}
-.risk-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:18px}
-.risk-grid section{background:#fffdfa;border:1px solid #ecd9cb;border-radius:16px;padding:20px 24px}
-.risk-row{justify-content:space-between;flex-wrap:wrap;color:#973311}
-.risk-row button:disabled{opacity:.55}
-.risk progress{display:block;width:100%;height:9px;accent-color:#a73815;margin:10px 0 16px}
-.risk fieldset{min-width:0;border:0;padding:0;margin:0}
-.risk fieldset+fieldset{margin-top:15px}
-.risk legend{font-weight:600;padding:0}
-.risk-options{flex-wrap:wrap;margin:7px 0 0}
-.sakhi .risk-options button{padding:7px 17px;font-size:15px;border:1px solid #dec3b2;border-radius:9px;font-weight:500}
-.sakhi .risk-options button[aria-pressed=true]{background:#983115;color:white;border-color:#983115}
-.risk-tip{display:block;color:#922b10;margin-top:6px}
-.risk ul{margin:12px 0}
-.risk section[data-state=warning]{background:#ffe3d7;border-color:#eda989}
-.risk section.risk-help{margin-top:16px;background:#f0f1dd;border-color:#dedfc6}
-.risk-help a{color:#4b521c;font-weight:bold;margin-top:15px;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:1000px){.risk-grid{grid-template-columns:minmax(0,1fr)}.risk-grid section,.risk-intro{padding:16px}.risk-intro>svg{display:none}.risk-options{gap:6px}.sakhi .risk-options button{padding:9px 12px}}
+.risk {
+  padding: 4px 0 20px;
+  line-height: 1.42;
+  min-width: 0;
+}
+
+.risk-intro,
+.risk-row,
+.risk-options,
+.risk h3,
+.risk-help a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.risk svg {
+  flex: none;
+}
+
+.risk-intro {
+  background: radial-gradient(circle at 95% 140%, #f7bf93 15%, transparent 15.3%),
+    radial-gradient(circle at 95% 140%, #ffceaa 25%, transparent 25.3%), #ffe4cb;
+  padding: 20px 24px;
+  gap: 18px;
+  border-radius: 16px;
+  color: #872b13;
+}
+
+.sakhi .risk h2,
+.sakhi .risk h3 {
+  font: 700 26px/1.25 Georgia, serif;
+  margin: 0;
+  padding: 0;
+  color: #391b11;
+}
+
+.sakhi .risk h3 {
+  font-size: 23px;
+}
+
+.sakhi .risk p {
+  margin: 10px 0 0;
+  color: #594137;
+}
+
+.risk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.risk-grid section {
+  background: #fffdfa;
+  border: 1px solid #ecd9cb;
+  border-radius: 16px;
+  padding: 20px 24px;
+  min-width: 0;
+}
+
+.risk-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: #973311;
+}
+
+.risk-row button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.risk progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  accent-color: #a73815;
+  margin: 10px 0 16px;
+}
+
+.risk fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.risk fieldset + fieldset {
+  margin-top: 15px;
+}
+
+.risk legend {
+  font-weight: 600;
+  padding: 0;
+}
+
+.risk-options {
+  flex-wrap: wrap;
+  margin: 7px 0 0;
+}
+
+.sakhi .risk-options button {
+  padding: 8px 17px;
+  min-height: 40px;
+  font-size: 15px;
+  border: 1px solid #dec3b2;
+  border-radius: 9px;
+  font-weight: 500;
+  color: #3b1910;
+}
+
+.sakhi .risk-options button[aria-pressed='true'] {
+  background: #983115;
+  color: white;
+  border-color: #983115;
+}
+
+.risk-tip {
+  display: block;
+  color: #922b10;
+  margin-top: 6px;
+}
+
+.risk ul {
+  margin: 12px 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.risk section[data-state='warning'] {
+  background: #ffe3d7;
+  border-color: #eda989;
+}
+
+.risk section.risk-help {
+  margin-top: 16px;
+  background: #f0f1dd;
+  border-color: #dedfc6;
+}
+
+.risk-help a {
+  color: #3f4f1c;
+  font-weight: bold;
+  margin-top: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .risk-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .risk-grid section,
+  .risk-intro {
+    padding: 16px;
+  }
+
+  .risk-intro > svg {
+    display: none;
+  }
+
+  .risk-options {
+    gap: 6px;
+  }
+
+  .sakhi .risk-options button {
+    padding: 9px 12px;
+  }
+}

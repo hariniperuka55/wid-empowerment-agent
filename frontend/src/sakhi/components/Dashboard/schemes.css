@@ -1,54 +1,334 @@
-
-.sakhi .sc p{margin:5px 0 0;font-size:16px;color:#65483c;line-height:1.45}
-.sakhi .sc .duo,.sakhi .sc .list{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 26px}
-.sakhi .sc .duo section{padding:20px 24px;background:radial-gradient(circle at 98% 120%,#f9c59b 23%,transparent 23.3%),radial-gradient(circle at 98% 120%,#ffd4af 34%,transparent 34.3%),#ffe6d1;border-radius:17px}
-.sakhi .sc .duo section+section{background:radial-gradient(circle at 98% 120%,#cfdaa9 23%,transparent 23.3%),radial-gradient(circle at 98% 120%,#dee6bf 34%,transparent 34.3%),#edf0d8}
-.sakhi .sc .tag,.sakhi .sc .search,.sakhi .sc .chips,.sakhi .sc .list>div{display:flex;align-items:center;gap:10px}
-.sakhi .sc .tag{font-size:15px;font-weight:bold;color:#963212}
-.sakhi .sc .duo section+section .tag{color:#485920}
-.sakhi .sc .tag .sc-mark,.sakhi .sc .list>div>svg:first-of-type{margin-left:auto}
-.sakhi .sc .duo h3{font:700 26px Georgia;margin:14px 0 0}
-.sakhi .sc .duo .view{font-size:15px;margin-top:20px;background:#9d3116;color:white;padding:9px 16px;border-radius:9px}
-.sakhi .sc .duo section+section .view{background:#465822}
-.sakhi .sc .sd-title button,.sakhi .sc .search button,.sakhi .sc .chips button{font:600 15px Arial}
-.sakhi .sc .search,.sakhi .sc .list>div,.sakhi .sc .chips button{background:#fffdfa;border:1px solid #e8d8ca;border-radius:12px}
-.sakhi .sc .search{margin:15px 0;color:#795e52;padding:14px 18px}
-.sakhi .sc .search button{margin-left:auto;color:#4c2619;border-left:1px solid #dfcdbc;padding-left:20px}
-.sakhi .sc .chips button{border-radius:22px;padding:9px 19px;font-weight:500}
-.sakhi .sc .chips button[aria-pressed=true]{background:#982f14;color:white}
-.sakhi .sc .list{gap:12px 18px}
-.sakhi .sc .list>div{padding:13px 18px;gap:16px}
-.sakhi .sc .list p{font-size:14px;margin:2px 0 0}
-.sakhi .sc .list span{display:grid;place-items:center;border-radius:12px;width:46px;height:46px;background:#ffe7d5;color:#a33510}
-.sakhi .sc .list>div:nth-child(even) span{background:#edf0d8;color:#536025}
-.sakhi .sc .list>div>svg{color:#926552}
-.sd aside.sc-active button:first-of-type{color:white;background:transparent}
-.sd aside.sc-active button:nth-of-type(2){color:#852406;background:#ffd2ae}
-.sc{border-top:1px solid #ead8c8;padding:20px 0}
-.sc svg{flex:none}
-.sakhi .sc .sd-title{flex-wrap:wrap}
-.sakhi .sc .search input{margin:0;padding:3px 0;border:0;min-width:0;font-size:16px}
-.sakhi .sc .sc-item{flex:1;text-align:left;justify-content:start;min-width:0}
-.sc-item svg:last-child{margin-left:auto}
-.sc .chips,.sc-options{flex-wrap:wrap}
-.sc-options,.sc-options label{display:flex;align-items:center;gap:12px}
-.sc-options{margin:15px 0}
-.sakhi .sc-options input[type=checkbox]{width:18px;height:18px;accent-color:#983419;margin:0}
-.sc-mark{padding:6px!important;color:#882c14!important}
-.sakhi .sc .sc-item:hover,.sc-options button:not(.solid){text-decoration:underline}
-.sakhi .sc .duo section{display:flex;flex-direction:column}
-.sakhi .sc .duo .view{align-self:flex-start}
-.sakhi .sc .duo p{flex:1}
-.sakhi dialog.sc-detail{max-height:90dvh;overflow:auto;line-height:1.45}
-.sc-note{background:#ffe6d0;border-radius:10px;padding:10px}
-.sc-detail .solid[aria-pressed=false]{opacity:.65}
-@media(max-width:1050px){.sakhi .sc .list,.sakhi .sc .duo{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:540px){
-.sakhi .sc .search{padding:10px;gap:5px}
-.sakhi .sc .search button{padding-left:6px;gap:5px}
-.sakhi .sc .chips button{padding:7px 12px}
-.sakhi .sc .list>div{gap:2px;padding:10px}
-.sakhi .sc .list span{width:32px;height:36px;flex:none}
-.sakhi .sc .duo section{padding:16px}
+.sakhi .sakhi-schemes {
+  border-top: 1px solid #ead8c8;
+  padding: 20px 0;
+  min-width: 0;
 }
-.sakhi .sc .search button{white-space:nowrap;flex:none}.sakhi .sc .search input{flex:1;width:0}.sakhi .sc .tag .sc-mark{background:none}
+
+.sakhi .sakhi-schemes svg {
+  flex: none;
+}
+
+.sakhi .sakhi-schemes p {
+  margin: 5px 0 0;
+  font-size: 16px;
+  color: #65483c;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.sakhi .sakhi-schemes .duo,
+.sakhi .sakhi-schemes .list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0 26px;
+}
+
+.sakhi .sakhi-schemes .duo section {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  background: radial-gradient(circle at 98% 120%, #f9c59b 23%, transparent 23.3%),
+    radial-gradient(circle at 98% 120%, #ffd4af 34%, transparent 34.3%), #ffe6d1;
+  border-radius: 17px;
+  min-width: 0;
+}
+
+.sakhi .sakhi-schemes .duo section + section {
+  background: radial-gradient(circle at 98% 120%, #cfdaa9 23%, transparent 23.3%),
+    radial-gradient(circle at 98% 120%, #dee6bf 34%, transparent 34.3%), #edf0d8;
+}
+
+.sakhi .sakhi-schemes .tag,
+.sakhi .sakhi-schemes .search,
+.sakhi .sakhi-schemes .chips,
+.sakhi .sakhi-schemes .list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sakhi .sakhi-schemes .tag {
+  font-size: 15px;
+  font-weight: bold;
+  color: #963212;
+}
+
+.sakhi .sakhi-schemes .duo section + section .tag {
+  color: #485920;
+}
+
+.sakhi .sakhi-schemes .tag .sakhi-schemes-mark,
+.sakhi .sakhi-schemes .list > div > svg:first-of-type {
+  margin-left: auto;
+}
+
+.sakhi .sakhi-schemes .duo h3 {
+  font: 700 26px Georgia, serif;
+  margin: 14px 0 0;
+  color: #33150f;
+  overflow-wrap: anywhere;
+}
+
+.sakhi .sakhi-schemes .duo p {
+  flex: 1;
+}
+
+.sakhi .sakhi-schemes .duo .view {
+  align-self: flex-start;
+  font-size: 15px;
+  margin-top: 20px;
+  background: #9d3116;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 9px;
+}
+
+.sakhi .sakhi-schemes .duo section + section .view {
+  background: #465822;
+}
+
+.sakhi .sakhi-schemes .sd-title {
+  flex-wrap: wrap;
+}
+
+.sakhi .sakhi-schemes .sd-title button,
+.sakhi .sakhi-schemes .search button,
+.sakhi .sakhi-schemes .chips button {
+  font: 600 15px Arial, sans-serif;
+}
+
+.sakhi .sakhi-schemes .search,
+.sakhi .sakhi-schemes .list > div,
+.sakhi .sakhi-schemes .chips button {
+  background: #fffdfa;
+  border: 1px solid #e8d8ca;
+  border-radius: 12px;
+}
+
+.sakhi .sakhi-schemes .search {
+  margin: 15px 0;
+  color: #795e52;
+  padding: 12px 16px;
+  min-width: 0;
+}
+
+.sakhi .sakhi-schemes .search input {
+  flex: 1;
+  width: 0;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  min-width: 0;
+  font-size: 16px;
+  color: #33150f;
+  background: transparent;
+}
+
+.sakhi .sakhi-schemes .search button {
+  margin-left: auto;
+  color: #4c2619;
+  border-left: 1px solid #dfcdbc;
+  padding-left: 16px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.sakhi .sakhi-schemes .chips,
+.sakhi .sakhi-schemes-options {
+  flex-wrap: wrap;
+}
+
+.sakhi .sakhi-schemes .chips button {
+  border-radius: 22px;
+  padding: 9px 19px;
+  font-weight: 500;
+  color: #401c13;
+}
+
+.sakhi .sakhi-schemes .chips button[aria-pressed='true'] {
+  background: #982f14;
+  color: white;
+  border-color: #982f14;
+}
+
+.sakhi .sakhi-schemes .list {
+  gap: 12px 18px;
+}
+
+.sakhi .sakhi-schemes .list > div {
+  padding: 13px 18px;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sakhi .sakhi-schemes .list p {
+  font-size: 14px;
+  margin: 2px 0 0;
+}
+
+.sakhi .sakhi-schemes .list span {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  background: #ffe7d5;
+  color: #a33510;
+}
+
+.sakhi .sakhi-schemes .list > div:nth-child(even) span {
+  background: #edf0d8;
+  color: #536025;
+}
+
+.sakhi .sakhi-schemes .list > div > svg {
+  color: #926552;
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-item {
+  flex: 1;
+  text-align: left;
+  justify-content: start;
+  min-width: 0;
+  gap: 12px;
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-item > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-item svg:last-child {
+  margin-left: auto;
+}
+
+.sakhi .sakhi-schemes-options,
+.sakhi .sakhi-schemes-options label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sakhi .sakhi-schemes-options {
+  margin: 15px 0;
+}
+
+.sakhi .sakhi-schemes-options input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #983419;
+  margin: 0;
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-mark {
+  padding: 8px;
+  color: #882c14;
+  border-radius: 50%;
+  flex: none;
+}
+
+.sakhi .sakhi-schemes .tag .sakhi-schemes-mark {
+  background: none;
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-mark:hover {
+  background: #ffe7d5;
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-item:hover,
+.sakhi .sakhi-schemes-options button:not(.solid) {
+  text-decoration: underline;
+}
+
+.sakhi .sakhi-schemes-empty {
+  padding: 20px;
+  border: 1px dashed #d8baa8;
+  border-radius: 14px;
+  background: #fffdf8;
+  text-align: center;
+}
+
+.sakhi .sakhi-schemes-empty button {
+  margin: 12px auto 0;
+  color: var(--rust);
+  text-decoration: underline;
+}
+
+.sakhi dialog.sakhi-schemes-detail {
+  max-height: 90dvh;
+  overflow: auto;
+  line-height: 1.5;
+}
+
+.sakhi .sakhi-schemes-detail h2 {
+  font-size: clamp(24px, 3vw, 30px);
+  padding-right: 32px;
+  margin-bottom: 12px;
+}
+
+.sakhi .sakhi-schemes-detail b {
+  display: block;
+  margin-top: 14px;
+  color: #401c13;
+}
+
+.sakhi .sakhi-schemes-detail p {
+  margin: 4px 0 0;
+  color: #5c3f34;
+}
+
+.sakhi .sakhi-schemes-detail .solid {
+  margin-top: 16px;
+}
+
+.sakhi .sakhi-schemes-note {
+  background: #ffe6d0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #5a2713;
+}
+
+.sakhi .sakhi-schemes-detail .solid[aria-pressed='false'] {
+  opacity: 0.72;
+}
+
+@media (max-width: 1050px) {
+  .sakhi .sakhi-schemes .list,
+  .sakhi .sakhi-schemes .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .sakhi .sakhi-schemes .search {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .sakhi .sakhi-schemes .search button {
+    padding-left: 10px;
+    gap: 5px;
+    font-size: 14px;
+  }
+
+  .sakhi .sakhi-schemes .chips button {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .sakhi .sakhi-schemes .list > div {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .sakhi .sakhi-schemes .list span {
+    width: 38px;
+    height: 38px;
+  }
+
+  .sakhi .sakhi-schemes .duo section {
+    padding: 16px;
+  }
+}

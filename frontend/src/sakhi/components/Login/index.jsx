@@ -83,7 +83,7 @@ export default function Login({ lang, close }) {
               <div className="sl-number">
                 {!otp && <span>+91</span>}
                 <input key={step} ref={field} id="sl-field" type="text" inputMode="numeric"
-                  autoComplete="off" placeholder={otp ? 'Enter OTP' : 'Enter mobile number'}
+                  autoComplete="off" placeholder={otp ? '••••••' : text.phone}
                   value={otp ? code : phone} aria-invalid={error}
                   aria-describedby={error ? 'sl-error' : 'sl-note'}
                   onChange={e => {

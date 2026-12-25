@@ -71,6 +71,7 @@ export default function Consent({ lang, onAccept, close }) {
             </label>
 
             <button
+                type="button"
                 className="solid"
                 disabled={!agreed}
                 onClick={onAccept}
@@ -79,7 +80,7 @@ export default function Consent({ lang, onAccept, close }) {
                 <ArrowRight size={19} />
             </button>
 
-            <button className="consent-decline" onClick={close}>
+            <button type="button" className="consent-decline" onClick={close}>
                 {c.decline}
             </button>
 

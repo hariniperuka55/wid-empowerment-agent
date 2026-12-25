@@ -62,6 +62,7 @@ goals.splice(-1,1,
  ['Buy farming equipment','వ్యవసాయ పరికరాలు కొనాలి','खेती के उपकरण खरीदना'],
  ['Custom goal','నా సొంత లక్ష్యం','अपना लक्ष्य लिखें'])
 export function describe(values,key,i) {
-  if (key==='goal' && values.goal==='Custom goal') return values.custom
-  return groups.flat().find(row=>row[0]===key)?.[2]?.find(item=>item[0]===values[key])?.[i] ?? values[key]
+  if (key==='goal' && values.goal==='Custom goal') return values.custom || ''
+  const item = groups.flat().find(row=>row[0]===key)?.[2]?.find(entry=>entry[0]===values[key])
+  return item?.[i] ?? item?.[0] ?? values[key] ?? ''
 }
