@@ -59,8 +59,45 @@ const rows = {
   chat: ['Ask Sakhi', 'సఖిని అడగండి', 'सखी से पूछें'],
   help: ['How can we help?', 'మీకు ఏ సహాయం కావాలి?', 'हम कैसे मदद करें?'],
   find: ['Find a scheme', 'పథకం వెతకండి', 'योजना खोजें'],
+  findDesc: [
+    'Explore government schemes suited to your work, education and family goals.',
+    'మీ పని, చదువు, కుటుంబ లక్ష్యాలకు తగిన ప్రభుత్వ పథకాలను తెలుసుకోండి.',
+    'अपने काम, शिक्षा और परिवार के लक्ष्यों के अनुसार सरकारी योजनाएँ खोजें।'
+  ],
   save: ['Plan my savings', 'పొదుపు ప్రణాళిక', 'बचत की योजना'],
+  saveDesc: [
+    'Set a target, check your monthly surplus and map out a clear savings timeline.',
+    'లక్ష్యాన్ని పెట్టుకుని, నెలవారీ పొదుపు మరియు స్పష్టమైన సమయ ప్రణాళిక చూడండి.',
+    'लक्ष्य तय करें, मासिक बचत जाँचें और साफ़ समय-सीमा बनाएँ।'
+  ],
   check: ['Check a loan offer', 'రుణ ఆఫర్ తనిఖీ', 'लोन ऑफ़र जाँचें'],
+  checkDesc: [
+    'Spot common warning signs before sharing details, fees or sensitive codes.',
+    'వివరాలు, ఫీజులు లేదా ఓటీపీ పంచుకునే ముందు హెచ్చరిక సంకేతాలను గుర్తించండి.',
+    'जानकारी, फ़ीस या कोड देने से पहले धोखाधड़ी के संकेतों की पहचान करें।'
+  ],
+  helpSubtitle: [
+    'Clear guidance for everyday financial decisions',
+    'రోజువారీ ఆర్థిక నిర్ణయాలకు స్పష్టమైన మార్గదర్శనం',
+    'रोज़मर्रा के आर्थिक फ़ैसलों के लिए साफ़ मार्गदर्शन'
+  ],
+  ctaEyebrow: ['Get started', 'ప్రారంభించండి', 'शुरुआत करें'],
+  ctaTitle: [
+    'Build your next chapter with clarity.',
+    'మీ తదుపరి అడుగును స్పష్టతతో వేయండి.',
+    'स्पष्टता के साथ अपना अगला कदम बढ़ाएँ।'
+  ],
+  ctaDesc: [
+    'Create a demo profile to explore personalised schemes, savings tools and financial safety checklists in your language.',
+    'మీ భాషలో వ్యక్తిగత పథకాలు, పొదుపు సాధనాలు మరియు ఆర్థిక భద్రతా తనిఖీలను చూడటానికి డెమో ప్రొఫైల్ రూపొందించండి.',
+    'अपनी भाषा में योजनाएँ, बचत प्लानर और वित्तीय सुरक्षा जाँच देखने के लिए डेमो प्रोफ़ाइल बनाएँ।'
+  ],
+  ctaPrimary: ['Start your journey', 'మీ ప్రయాణం ప్రారంభించండి', 'अपनी शुरुआत करें'],
+  privacyNote: [
+    'Your privacy comes first. Demo mode stores no personal or banking details.',
+    'మీ గోప్యతకు ప్రథమ ప్రాధాన్యం. డెమోలో వ్యక్తిగత లేదా బ్యాంకు వివరాలు సేవ్ కావు.',
+    'आपकी गोपनीयता सबसे पहले है। डेमो में कोई निजी या बैंक जानकारी सेव नहीं होती।'
+  ],
   info: ['Sakhi helps women in India explore government schemes and plan their savings in English, Telugu and Hindi.', 'సఖి ద్వారా మహిళలు ఇంగ్లీష్, తెలుగు, హిందీలో ప్రభుత్వ పథకాల గురించి తెలుసుకోవచ్చు, పొదుపు ప్రణాళిక వేసుకోవచ్చు.', 'सखी की मदद से महिलाएँ अंग्रेज़ी, तेलुगु और हिन्दी में सरकारी योजनाएँ खोज सकती हैं और बचत की योजना बना सकती हैं।'],
   pending: ['Phone login is not connected yet. You can explore the site without signing in.', 'ఫోన్ లాగిన్ ఇంకా అందుబాటులో లేదు. లాగిన్ లేకుండా సైట్ చూడవచ్చు.', 'फ़ोन लॉग इन अभी उपलब्ध नहीं है। आप बिना लॉग इन किए साइट देख सकती हैं।'],
   demo: ['Preview only. Choose a topic to try a sample conversation.', 'ఇది నమూనా మాత్రమే. ఒక అంశాన్ని ఎంచుకోండి.', 'यह डेमो है। बातचीत के लिए एक विषय चुनें।'],

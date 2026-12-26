@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { ArrowLeft, Landmark, Coins, ShieldCheck, ChevronRight, Send, Trash2 } from 'lucide-react'
 import { languages } from '../../copy'
+import SakhiLogo from '../SakhiLogo'
 import { labels, replyTo, containsSensitiveInfo, privacyNotice } from './demo'
 import './chat.css'
 
@@ -70,7 +71,9 @@ export default function Chat({ visible, close, lang, setLang, t }) {
     <dialog className="sakhi-chat" ref={dialog} aria-label={t.chat} onCancel={e => { e.preventDefault(); close() }} lang={lang}>
       <div className="sakhi-chat-top">
         <button type="button" aria-label={back} title={back} onClick={close}><ArrowLeft /></button>
-        <strong>Sakhi</strong>
+        <div className="sakhi-chat-brand">
+          <SakhiLogo variant="dark" size="sm" />
+        </div>
         <select aria-label={t.language} value={lang} onChange={e => setLang(e.target.value)}>
           {Object.entries(languages).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
@@ -81,7 +84,9 @@ export default function Chat({ visible, close, lang, setLang, t }) {
       <div className="sakhi-chat-feed" ref={feed}>
         {messages.length === 0 ? (
           <div className="sakhi-chat-intro">
-            <img src="/sakhi.svg" alt="" width="64" height="64" />
+            <div className="sakhi-chat-emblem">
+              <SakhiLogo variant="dark" size="lg" markOnly />
+            </div>
             <h2>{title}</h2>
             {[[t.find, Landmark], [t.save, Coins], [t.check, ShieldCheck]].map(([label, Icon]) => (
               <button type="button" key={label} onClick={() => send(label)}>

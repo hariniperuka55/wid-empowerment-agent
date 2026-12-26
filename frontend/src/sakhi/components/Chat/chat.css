@@ -8,11 +8,12 @@
   max-height: none;
   padding: 0;
   margin: 0;
-  border: none;
+  border: 0;
   border-radius: 0;
-  color: #401c13;
-  background: #fffaf4;
+  color: var(--ink);
+  background: var(--ivory);
   overflow: hidden;
+  box-shadow: none;
 }
 
 .sakhi .sakhi-chat[open] {
@@ -23,36 +24,40 @@
 .sakhi .sakhi-chat-top {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 4%;
-  border-bottom: 1px solid #eed7c8;
-  background: #fff8ee;
+  gap: 12px;
+  padding: 12px clamp(12px, 4vw, 32px);
+  border-bottom: 1px solid var(--border-warm);
+  background: var(--surface-white);
+  flex-shrink: 0;
 }
 
-.sakhi .sakhi-chat-top strong {
-  font: bold 32px Georgia, serif;
-  color: var(--rust);
+.sakhi .sakhi-chat-brand {
   margin-right: auto;
 }
 
 .sakhi .sakhi-chat-top button,
 .sakhi .sakhi-chat form button {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
   flex: none;
-  color: var(--rust);
+  color: var(--terracotta);
+}
+
+.sakhi .sakhi-chat-top button:hover {
+  background: var(--peach-soft);
 }
 
 .sakhi .sakhi-chat-top select {
-  border: 1px solid #d5ad97;
-  border-radius: 12px;
-  padding: 8px;
-  font-size: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-size: 14px;
+  font-weight: 500;
   min-width: 0;
   max-width: 38%;
-  color: #401c13;
-  background: #fffdf9;
+  color: var(--ink);
+  background: var(--ivory);
 }
 
 .sakhi .sakhi-chat-feed {
@@ -60,109 +65,122 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  overflow: auto;
+  overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 24px 5%;
+  padding: clamp(20px, 4vw, 40px) clamp(14px, 5vw, 36px);
 }
 
 .sakhi .sakhi-chat-intro {
-  width: min(100%, 510px);
+  width: min(100%, 500px);
   margin: auto;
   text-align: center;
   overflow-wrap: anywhere;
   min-width: 0;
 }
 
-.sakhi .sakhi-chat-intro img {
-  display: block;
-  margin: 0 auto 20px;
-  border-radius: 15px;
+.sakhi .sakhi-chat-emblem {
+  display: inline-flex;
+  margin-bottom: 18px;
 }
 
 .sakhi .sakhi-chat-intro h2 {
-  font-size: clamp(30px, 4vw, 50px);
-  margin-bottom: 30px;
-  color: #33150f;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.8vw, 42px);
+  margin-bottom: 24px;
+  color: var(--ink);
 }
 
 .sakhi .sakhi-chat-intro button {
   width: 100%;
-  padding: 18px 20px;
-  gap: 16px;
+  padding: 15px 18px;
+  gap: 14px;
   text-align: left;
   justify-content: flex-start;
-  margin: 12px 0;
-  background: #ffe9d8;
-  color: #3a1810;
-  border-radius: 15px;
-  font-size: 18px;
+  margin: 10px 0;
+  background: var(--cream);
+  border: 1px solid var(--border-warm);
+  color: var(--ink);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
 }
 
-.sakhi .sakhi-chat-intro button:hover,
-.sakhi .sakhi-chat-top button:hover {
-  background: #ffdfc6;
+.sakhi .sakhi-chat-intro button:hover {
+  background: var(--peach-soft);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
 }
 
 .sakhi .sakhi-chat-intro svg {
-  color: var(--rust);
+  color: var(--terracotta);
 }
 
 .sakhi .sakhi-chat-intro svg:last-child {
   margin-left: auto;
+  color: var(--ink-muted);
 }
 
 .sakhi .sakhi-chat-log {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   width: min(100%, 760px);
   margin: 0 auto;
 }
 
 .sakhi .sakhi-chat-log p {
-  max-width: 85%;
+  max-width: 82%;
   padding: 13px 18px;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-  line-height: 1.5;
+  line-height: 1.55;
+  font-size: 15.5px;
   margin: 0;
 }
 
 .sakhi .sakhi-chat-log .sakhi-chat-you {
   align-self: flex-end;
-  background: var(--rust);
+  background: var(--terracotta);
   color: #ffffff;
-  border-radius: 20px 20px 4px 20px;
+  border-radius: 18px 18px 4px 18px;
+  box-shadow: var(--shadow-xs);
 }
 
 .sakhi .sakhi-chat-log .sakhi-chat-answer {
   align-self: flex-start;
-  background: #ffebdc;
-  color: #3b1910;
-  border-radius: 20px 20px 20px 4px;
+  background: var(--surface-white);
+  border: 1px solid var(--border-warm);
+  color: var(--ink);
+  border-radius: 18px 18px 18px 4px;
+  box-shadow: var(--shadow-xs);
 }
 
 .sakhi .sakhi-chat-end {
-  padding: 12px 5% max(12px, env(safe-area-inset-bottom));
+  padding: 12px clamp(14px, 5vw, 36px) max(14px, env(safe-area-inset-bottom));
   text-align: center;
-  color: #704839;
+  color: var(--ink-muted);
+  background: var(--surface-white);
+  border-top: 1px solid var(--border-warm);
+  flex-shrink: 0;
 }
 
 .sakhi .sakhi-chat form {
-  margin: 0 auto 6px;
+  margin: 0 auto 8px;
   display: flex;
   align-items: center;
   gap: 10px;
   max-width: 760px;
-  border: 1px solid #cca48d;
-  background: white;
-  border-radius: 36px;
-  padding: 7px 8px 7px 20px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--ivory);
+  border-radius: var(--radius-lg);
+  padding: 6px 8px 6px 18px;
+  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
 }
 
 .sakhi .sakhi-chat form:focus-within {
-  outline: 2px solid #ad4326;
-  outline-offset: 1px;
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(155, 48, 25, 0.14);
 }
 
 .sakhi dialog.sakhi-chat form input {
@@ -170,32 +188,44 @@
   width: auto;
   min-width: 0;
   margin: 0;
-  padding: 5px 0;
+  padding: 7px 0;
   border: 0;
   outline: none;
-  color: #38170c;
+  font-size: 15.5px;
+  color: var(--ink);
   background: transparent;
 }
 
 .sakhi .sakhi-chat form button {
-  background: var(--rust);
+  background: var(--terracotta);
   color: #ffffff;
+  border-radius: var(--radius-md);
+}
+
+.sakhi .sakhi-chat form button:hover:not(:disabled) {
+  background: var(--terracotta-deep);
 }
 
 .sakhi .sakhi-chat button:disabled {
-  opacity: 0.55;
+  opacity: 0.45;
   cursor: default;
 }
 
+.sakhi .sakhi-chat-end small {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
 .sakhi .sakhi-chat:not(:lang(en)) .sakhi-chat-intro h2 {
-  font-size: clamp(22px, 4vw, 40px);
-  letter-spacing: normal;
-  line-height: 1.55;
+  font-family: inherit;
+  font-size: clamp(22px, 3.6vw, 34px);
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .sakhi .sakhi-chat-wait {
-    animation: sakhiChatPulse 0.45s alternate infinite;
+    animation: sakhiChatPulse 550ms alternate infinite;
   }
 
   @keyframes sakhiChatPulse {
@@ -208,27 +238,18 @@
 @media (max-width: 520px) {
   .sakhi .sakhi-chat-top {
     gap: 6px;
-    padding: 8px 3%;
-  }
-
-  .sakhi .sakhi-chat-top strong {
-    font-size: 24px;
+    padding: 10px 12px;
   }
 
   .sakhi .sakhi-chat-top select {
-    padding: 6px;
-    font-size: 14px;
+    padding: 6px 8px;
+    font-size: 13.5px;
   }
 
   .sakhi .sakhi-chat-intro button {
-    font-size: 16px;
-    padding: 15px;
+    font-size: 15px;
+    padding: 13px 14px;
     gap: 10px;
-  }
-
-  .sakhi .sakhi-chat-intro img {
-    width: 52px;
-    height: 52px;
   }
 
   .sakhi .sakhi-chat-log p {

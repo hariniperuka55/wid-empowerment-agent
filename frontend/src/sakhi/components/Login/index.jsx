@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, CircleCheck, X } from 'lucide-react'
 import { labels } from './labels'
+import SakhiLogo from '../SakhiLogo'
 import image from './women.webp'
 import './login.css'
 import Consent from './Profile'
@@ -46,10 +47,12 @@ export default function Login({ lang, close }) {
   return (
     <dialog className="sakhi-login" ref={modal} onCancel={close} aria-labelledby="sl-title" lang={lang}>
       <div className="sl-layout">
-        <img className="sl-art" src={image} alt="" />
+        <div className="sl-media" aria-hidden="true">
+          <img className="sl-art" src={image} alt="" />
+        </div>
         <div className="sl-body">
           <button type="button" className="sl-close" aria-label={text.close} onClick={close}><X size={21} /></button>
-          <div className="sl-logo"><img src="/sakhi.svg" alt="" width="32" height="32" />Sakhi</div>
+          <div className="sl-logo"><SakhiLogo variant="dark" size="md" /></div>
           {step === 3 && (
             <CircleCheck size={44} color="#983719" />
           )}

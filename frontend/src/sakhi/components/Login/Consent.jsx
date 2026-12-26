@@ -49,7 +49,9 @@ export default function Consent({ lang, onAccept, close }) {
     return (
         <div className="consent-box">
 
-            <ShieldCheck size={44} color="#9b3019" />
+            <div className="consent-icon" aria-hidden="true">
+                <ShieldCheck size={26} strokeWidth={2} />
+            </div>
 
             <h2 id="sl-title">{c.title}</h2>
 

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Landmark, Coins, ShieldCheck, ListChecks, ArrowRight, Send, Trash2 } from 'lucide-react'
 import { catalog, recommendations } from './catalog'
 import { containsSensitiveInfo, privacyNotice } from '../Chat/demo'
+import SakhiLogo from '../SakhiLogo'
 import './ask.css'
 
 function classify(text) {
@@ -144,7 +145,11 @@ export default function Ask({ L, lang, profile, history, setHistory, go, money, 
       </div>
       <div className="ask-feed" ref={feed} role="log" aria-live="polite">
         <div className="ask-welcome">
-          {!history.length && <img src="/sakhi.svg" width="48" height="48" alt="" />}
+          {!history.length && (
+            <div className="ask-welcome-emblem">
+              <SakhiLogo variant="dark" size="md" markOnly />
+            </div>
+          )}
           <h2>{L('Hello', 'నమస్తే', 'नमस्ते')}{firstName ? `, ${firstName}` : ''}!</h2>
           <p>
             {L(

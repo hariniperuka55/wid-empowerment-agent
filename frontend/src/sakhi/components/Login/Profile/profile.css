@@ -1,16 +1,131 @@
-.sakhi .sakhi-login .sk-profile h2 {font-size:clamp(26px,3vw,34px);outline:none}
-.sk-progress,.sk-nav {display:flex;gap:12px;align-items:center;color:#9b3019}
-.sk-progress span {flex:1;height:6px;background:#f1dece;border-radius:12px}
-.sk-progress .filled {background:#9b3019}
-.sakhi .sk-profile small {display:block;color:#755044;font-size:14px}
-.sakhi .sakhi-login .sk-profile label {margin:16px 0 6px}
-.sakhi dialog .sk-profile :is(input,select) {display:block;box-sizing:border-box;color:#3f1a11;background:white;width:100%;min-width:0;padding:11px 12px;margin:0;border:1px solid #bd9482;border-radius:10px;font-size:16px}
-.sk-profile :is(input,select):focus {outline:2px solid #9b3019;outline-offset:2px}
-.sakhi .sk-profile .sk-nav {margin-top:24px}
-.sakhi .sk-profile .sk-nav button {margin:0;flex:1;padding:12px 6px;min-height:46px}
-.sakhi .sk-review {margin-top:14px;border-top:1px solid #ead9cd;padding-top:10px;overflow-wrap:anywhere}
-.sakhi .sk-review h3 {font-weight:bold;margin:0 0 5px}
-.sakhi .sk-review button {float:right;color:#9b3019;text-decoration:underline;font-size:15px;padding:2px 6px}
-.sakhi .sk-review p {font-size:15px;margin:4px 0}
-.sakhi dialog.sakhi-login:has(.sk-profile) .sl-art {height:100%;position:sticky;top:0;max-width:100%;grid-column:1;grid-row:1;min-height:0;object-fit:cover}
-.sakhi dialog.sakhi-login:has(.sk-profile) .sl-layout {grid-template-rows:minmax(0,auto)}
+.sakhi .sakhi-login .sk-profile h2 {
+  font-size: clamp(24px, 2.6vw, 30px);
+  outline: none;
+  margin-top: 12px;
+}
+
+.sk-progress {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--terracotta);
+  margin-bottom: 10px;
+}
+
+.sk-progress span {
+  flex: 1;
+  height: 6px;
+  background: var(--peach-soft);
+  border-radius: var(--radius-full);
+  transition: background-color var(--t-base) var(--ease-out);
+}
+
+.sk-progress .filled {
+  background: var(--terracotta);
+}
+
+.sk-progress b {
+  font-size: 13px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.sakhi .sk-profile small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  margin: 4px 0 8px;
+}
+
+.sakhi .sakhi-login .sk-profile label {
+  margin: 16px 0 6px;
+}
+
+.sakhi dialog .sk-profile :is(input, select) {
+  display: block;
+  box-sizing: border-box;
+  color: var(--ink);
+  background: var(--surface-white);
+  width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+  margin: 0;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: 15.5px;
+  transition: border-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
+}
+
+.sk-profile :is(input, select):focus {
+  outline: none;
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(155, 48, 25, 0.14);
+}
+
+.sakhi .sk-profile .sk-nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.sakhi .sk-profile .sk-nav button {
+  margin: 0;
+  flex: 1;
+  padding: 12px 14px;
+  min-height: 46px;
+  border-radius: var(--radius-md);
+}
+
+.sakhi .sk-profile .sk-nav button:not(.solid) {
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-white);
+  color: var(--ink);
+}
+
+.sakhi .sk-profile .sk-nav button:not(.solid):hover {
+  background: var(--cream);
+}
+
+.sakhi .sk-review {
+  margin-top: 12px;
+  border: 1px solid var(--border-warm);
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+}
+
+.sakhi .sk-review h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--terracotta);
+  margin: 0 0 8px;
+}
+
+.sakhi .sk-review button {
+  float: right;
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13.5px;
+  padding: 2px 6px;
+}
+
+.sakhi .sk-review p {
+  font-size: 14.5px;
+  margin: 4px 0;
+  color: var(--ink-muted);
+}
+
+.sakhi .sk-review strong {
+  color: var(--ink);
+}
+
+.sakhi dialog.sakhi-login:has(.sk-profile) .sl-media {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  max-height: 92dvh;
+}

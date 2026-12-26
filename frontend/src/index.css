@@ -1,1 +1,174 @@
 @import "tailwindcss";
+
+@theme {
+  --color-terracotta: #9B3019;
+  --color-terracotta-deep: #782008;
+  --color-rust-secondary: #B94D30;
+  --color-ivory: #FFFAF2;
+  --color-cream: #FFF5EB;
+  --color-peach-soft: #FFE7D5;
+  --color-peach-accent: #FFC7A0;
+  --color-chocolate: #3D1D14;
+  --color-ink: #321B14;
+  --color-ink-muted: #71564A;
+  --color-sage: #EDF0DF;
+  --color-olive: #52632F;
+  --color-border-warm: #EAD8CA;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  /* Brand & palette tokens */
+  --terracotta: #9B3019;
+  --terracotta-deep: #782008;
+  --rust-secondary: #B94D30;
+  --ivory: #FFFAF2;
+  --cream: #FFF5EB;
+  --peach-soft: #FFE7D5;
+  --peach-accent: #FFC7A0;
+  --chocolate: #3D1D14;
+  --ink: #321B14;
+  --ink-muted: #71564A;
+  --sage: #EDF0DF;
+  --olive: #52632F;
+  --olive-deep: #3D4B21;
+  --border-warm: #EAD8CA;
+  --border-strong: #D5B9A6;
+  --surface-white: #FFFDF9;
+  --danger: #9B1C1C;
+  --danger-bg: #FDECE7;
+  --warning-bg: #FFF3E0;
+  --warning-ink: #7C3E08;
+
+  /* Compatibility aliases */
+  --rust: var(--terracotta);
+  --paper: var(--ivory);
+
+  /* Layout & 8px spacing system */
+  --edge: clamp(16px, 5vw, 72px);
+  --container-max: 1280px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 88px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(61, 29, 20, 0.05);
+  --shadow-sm: 0 4px 12px rgba(61, 29, 20, 0.06);
+  --shadow-md: 0 10px 28px rgba(61, 29, 20, 0.09);
+  --shadow-lg: 0 22px 56px rgba(36, 12, 6, 0.18);
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-te: "Noto Sans Telugu", "Inter", system-ui, sans-serif;
+  --font-hi: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms;
+  --t-base: 240ms;
+  --t-slow: 340ms;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--ivory);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--ivory);
+    color: var(--ink);
+  }
+
+  html:lang(te),
+  [lang="te"] {
+    font-family: var(--font-te);
+  }
+
+  html:lang(hi),
+  [lang="hi"] {
+    font-family: var(--font-hi);
+  }
+}
+
+.sakhi-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sakhi-logo svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.sakhi-logo--dark {
+  color: var(--terracotta);
+}
+
+.sakhi-logo--light {
+  color: var(--ivory);
+}
+
+.sakhi-logo--sm {
+  font-size: 22px;
+  gap: 8px;
+}
+
+.sakhi-logo--sm svg {
+  width: 28px;
+  height: 28px;
+}
+
+.sakhi-logo--md {
+  font-size: clamp(24px, 2.2vw, 30px);
+  gap: 9px;
+}
+
+.sakhi-logo--md svg {
+  width: 34px;
+  height: 34px;
+}
+
+.sakhi-logo--lg {
+  font-size: clamp(30px, 3vw, 40px);
+  gap: 11px;
+}
+
+.sakhi-logo--lg svg {
+  width: 42px;
+  height: 42px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

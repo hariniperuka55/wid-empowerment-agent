@@ -1,212 +1,264 @@
 .sakhi dialog.sakhi-login {
-  width: min(850px, 94vw);
+  width: min(880px, 94vw);
   max-width: 94vw;
   max-height: 92dvh;
   margin: auto;
-  border: 0;
+  border: 1px solid var(--border-warm);
   padding: 0;
-  border-radius: 24px;
-  background: #fffbf5;
-  color: #421b12;
-  box-shadow: 0 18px 64px #24090044;
+  border-radius: var(--radius-xl);
+  background: var(--ivory);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
   overflow: auto;
 }
 
 .sakhi dialog.sakhi-login::backdrop {
-  background: #250d078c;
-  backdrop-filter: blur(5px)
+  background: rgba(34, 12, 6, 0.58);
+  backdrop-filter: blur(5px);
 }
 
 .sakhi-login .sl-layout {
   display: grid;
-  grid-template-columns: 41% 59%
+  grid-template-columns: 42% 58%;
+  min-height: 520px;
+}
+
+.sakhi-login .sl-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--chocolate);
 }
 
 .sakhi-login .sl-art {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  position: absolute;
-  inset: 0 auto 0 0;
-  max-width: 41%
+  object-position: center top;
+  display: block;
 }
 
 .sakhi-login .sl-body {
-  grid-column: 2;
-  padding: 48px 10%;
+  padding: 44px clamp(24px, 5vw, 48px) 40px;
   position: relative;
-  min-width: 0
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .sakhi .sakhi-login .sl-close {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  color: var(--ink-muted);
 }
 
 .sakhi-login .sl-close:hover {
-  background: #ffecdd
+  background: var(--peach-soft);
+  color: var(--terracotta);
 }
 
 .sakhi-login .sl-logo {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  color: #9b3019;
-  font: bold 30px Georgia, serif;
-  margin-bottom: 30px
+  margin-bottom: 24px;
 }
 
 .sakhi .sakhi-login h2 {
-  font-size: clamp(27px, 3.3vw, 39px);
-  margin: 8px 0 12px;
-  line-height: 1.2
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 34px);
+  margin: 4px 0 10px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.sakhi .sakhi-login:not(:lang(en)) h2 {
+  font-family: inherit;
+  line-height: 1.35;
 }
 
 .sakhi .sakhi-login p {
-  color: #67453c;
-  font-size: 16px
+  color: var(--ink-muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.sakhi .sakhi-login form {
+  animation: sakhiStepIn 260ms var(--ease-out);
+}
+
+@keyframes sakhiStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .sakhi .sakhi-login label {
   display: block;
   font-weight: 600;
-  margin: 24px 0 8px;
-  font-size: 16px
+  margin: 22px 0 8px;
+  font-size: 14.5px;
+  color: var(--ink);
 }
 
 .sakhi-login .sl-number {
   display: flex;
   align-items: center;
-  border: 1px solid #c7a696;
-  background: white;
-  border-radius: 12px
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-white);
+  border-radius: var(--radius-md);
+  transition: border-color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
 }
 
 .sakhi-login .sl-number:focus-within {
-  outline: 2px solid #983719;
-  outline-offset: 2px
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(155, 48, 25, 0.14);
 }
 
 .sakhi-login .sl-number span {
   padding: 0 14px;
-  border-right: 1px solid #dfc5b7
+  font-weight: 600;
+  color: var(--ink);
+  border-right: 1px solid var(--border-warm);
 }
 
 .sakhi dialog.sakhi-login .sl-number input {
   min-width: 0;
   flex: 1;
   font-size: 18px;
-  padding: 13px;
-  letter-spacing: .08em;
+  font-weight: 500;
+  padding: 13px 14px;
+  letter-spacing: 0.08em;
   border: 0;
   margin: 0;
   outline: none;
-  background: transparent
+  background: transparent;
+  color: var(--ink);
 }
 
 .sakhi .sakhi-login .solid {
   width: 100%;
   margin-top: 22px;
-  min-height: 50px;
-  border-radius: 12px
+  min-height: 48px;
+  border-radius: var(--radius-md);
+  font-size: 15.5px;
 }
 
-.sakhi .sakhi-login .solid:hover {
-  background: #782311
+.sakhi .sakhi-login .sl-phone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .sakhi .sakhi-login .sl-edit {
-  color: var(--rust);
+  color: var(--terracotta);
   text-decoration: underline;
-  font-size: 15px;
-  padding: 6px 0
+  text-underline-offset: 3px;
+  font-size: 14px;
+  padding: 4px 0;
 }
 
 .sakhi .sakhi-login .sl-code {
-  background: #ffe9d7;
+  background: var(--peach-soft);
+  border: 1px solid #ecc6ad;
   padding: 10px 14px;
-  margin-top: 10px;
-  border-radius: 10px
+  margin-top: 12px;
+  border-radius: var(--radius-md);
+  font-size: 14.5px;
+  color: var(--ink);
 }
 
 .sakhi-login .sl-code strong {
-  letter-spacing: .12em;
+  letter-spacing: 0.14em;
   margin-left: 8px;
-  color: #742812
+  color: var(--terracotta-deep);
 }
 
 .sakhi-login small {
   display: block;
-  font-size: 14px;
-  color: #745347;
-  margin-top: 14px
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-top: 12px;
 }
 
 .sakhi .sakhi-login #sl-error {
-  font-size: 15px;
-  color: #9c1919;
-  margin-top: 10px
-}
-
-@media (max-width:700px) {
-  .sakhi-login .sl-art {
-    display: none
-  }
-
-  .sakhi-login .sl-layout {
-    display: block
-  }
-
-  .sakhi-login .sl-body {
-    padding: 56px 7% 34px
-  }
-
-  .sakhi dialog.sakhi-login {
-    width: min(94vw, 430px)
-  }
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--danger);
+  margin-top: 8px;
 }
 
 /* Consent screen */
 
+.sakhi .consent-box {
+  animation: sakhiStepIn 260ms var(--ease-out);
+}
+
+.sakhi .consent-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--sage);
+  color: var(--olive);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
 .sakhi .consent-box ul {
-  margin: 20px 0;
-  padding-left: 22px;
+  margin: 18px 0;
+  padding-left: 20px;
   list-style-type: disc;
 }
 
 .sakhi .consent-box li {
-  margin-bottom: 12px;
-  color: #67453c;
-  font-size: 16px;
-  line-height: 1.6;
+  margin-bottom: 10px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .sakhi .consent-box li::marker {
-  color: #9b3019;
+  color: var(--terracotta);
 }
 
 .sakhi .sakhi-login .consent-check {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: #ffead9;
-  padding: 16px;
-  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid var(--border-warm);
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  margin: 18px 0 0;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.sakhi .sakhi-login .consent-check:has(:checked) {
+  background: var(--peach-soft);
+  border-color: var(--border-strong);
 }
 
 .sakhi dialog.sakhi-login .consent-check input {
   width: 19px;
   height: 19px;
   min-width: 19px;
-  margin: 3px 0 0;
-  accent-color: #9b3019;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--terracotta);
   cursor: pointer;
 }
 
@@ -217,11 +269,31 @@
 
 .sakhi .consent-decline {
   width: 100%;
-  margin-top: 16px;
-  color: #9b3019;
-  font-size: 15px;
+  margin-top: 12px;
+  padding: 8px;
+  color: var(--terracotta);
+  font-size: 14.5px;
 }
 
 .sakhi .consent-decline:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .sakhi-login .sl-media {
+    display: none;
+  }
+
+  .sakhi-login .sl-layout {
+    display: block;
+    min-height: 0;
+  }
+
+  .sakhi-login .sl-body {
+    padding: 56px 24px 32px;
+  }
+
+  .sakhi dialog.sakhi-login {
+    width: min(94vw, 440px);
+  }
 }
