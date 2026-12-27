@@ -61,7 +61,12 @@ export default function ProfilePage() {
       setError(t('profile.validation.required'))
       return
     }
-    await saveProfile(values)
+    try {
+      await saveProfile(values)
+    } catch {
+      notify(t('errors.server'), 'error')
+      return
+    }
     setEditing(false)
     setError('')
     notify(t('profile.savedToast'), 'success')

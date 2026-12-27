@@ -7,6 +7,7 @@ import { useTranslation } from '../hooks/useTranslation'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useAuth } from '../context/AuthContext'
 import { useNotifications } from '../context/NotificationContext'
+import { USE_MOCKS } from '../services/api'
 import { DEMO_OTP } from '../services/authService'
 import womenImg from '../sakhi/components/Login/women.webp'
 
@@ -174,9 +175,9 @@ export default function LoginPage() {
                     )}
                   </div>
 
-                  <p className="sl-code" id="login-note" style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '10px', background: 'var(--peach-soft)' }}>
+                  {USE_MOCKS && <p className="sl-code" id="login-note" style={{ marginTop: '12px', padding: '10px 14px', borderRadius: '10px', background: 'var(--peach-soft)' }}>
                     {t('auth.demoHint')}: <strong style={{ letterSpacing: '0.14em' }}>{DEMO_OTP}</strong>
-                  </p>
+                  </p>}
 
                   <label htmlFor="login-otp">{t('auth.codeLabel')}</label>
                   <div className="sl-number">
@@ -189,7 +190,7 @@ export default function LoginPage() {
                       placeholder="••••••"
                       value={code}
                       aria-invalid={Boolean(error)}
-                      aria-describedby={error ? 'login-err' : 'login-note'}
+                      aria-describedby={error ? 'login-err' : USE_MOCKS ? 'login-note' : undefined}
                       onPaste={handleOtpPaste}
                       onChange={e => {
                         setCode(e.target.value.replace(/\D/g, '').slice(0, 6))

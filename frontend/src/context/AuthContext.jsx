@@ -14,7 +14,7 @@ export function AuthProvider({ children }) {
   const [consentTimestamp, setConsentTimestamp] = useState(null)
   const [profile, setProfile] = useState(null)
 
-  const isAuthenticated = Boolean(phoneVerified && profile)
+  const isAuthenticated = Boolean(phoneVerified && consentAccepted && profile)
 
   const requestOtp = useCallback(async phone => {
     const result = await apiRequestOtp(phone)

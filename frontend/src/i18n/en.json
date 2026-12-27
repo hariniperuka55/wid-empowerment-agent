@@ -549,6 +549,8 @@
     ]
   },
   "settings": {
+    "withdrawWarning": "Withdrawing consent signs you out and clears this session, including your profile and chat. Continue?",
+    "chatCleared": "Chat cleared.",
     "title": "Settings",
     "subtitle": "Control language, readability, privacy and demo session options.",
     "appearance": "Language & accessibility",

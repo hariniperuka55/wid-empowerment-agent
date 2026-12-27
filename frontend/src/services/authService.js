@@ -36,7 +36,11 @@ export async function verifyOtp(phone, otp) {
   }
   try {
     const res = await apiClient.post('/auth/otp/verify', { phone, otp })
-    if (res.data?.access_token) setAuthToken(res.data.access_token)
+    const token = res.data?.access_token
+    if (res.data?.verified === false || typeof token !== 'string' || !token.trim()) {
+      throw new ApiError('auth', 'errors.auth')
+    }
+    setAuthToken(token)
     return res.data
   } catch (error) {
     throw normalizeApiError(error)

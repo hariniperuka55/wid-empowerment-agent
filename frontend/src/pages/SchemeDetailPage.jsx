@@ -66,7 +66,10 @@ function SchemeDetailContent({ id }) {
       notify(t('schemes.detail.alreadyInChecklist'), 'info')
       return
     }
-    addSchemeToChecklist(scheme.id)
+    if (!addSchemeToChecklist(scheme.id).added) {
+      notify(t('common.notAvailable'), 'info')
+      return
+    }
     notify(t('schemes.detail.addedChecklistToast', { name: st.name }), 'success')
   }
 

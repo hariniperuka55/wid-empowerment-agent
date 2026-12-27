@@ -46,7 +46,8 @@ export default function OnboardingPage() {
     customGoal: '',
   })
 
-  if (!phoneVerified && !isAuthenticated) {
+  if (isAuthenticated) return <Navigate to={destination} replace />
+  if (!phoneVerified) {
     return <Navigate to="/login" replace state={{ from: destination }} />
   }
 
@@ -56,12 +57,22 @@ export default function OnboardingPage() {
   }
 
   const handleAcceptConsent = async () => {
-    await setConsent(true)
+    try {
+      await setConsent(true)
+    } catch {
+      notify(t('errors.server'), 'error')
+      return
+    }
     setStep(0)
   }
 
   const handleDeclineConsent = async () => {
-    await setConsent(false)
+    try {
+      await setConsent(false)
+    } catch {
+      notify(t('errors.server'), 'error')
+      return
+    }
     notify(t('consent.declinedNotice'), 'info', 4800)
     navigate('/schemes', { replace: true })
   }
@@ -90,7 +101,12 @@ export default function OnboardingPage() {
   const handleStepSubmit = async e => {
     e.preventDefault()
     if (step === 3) {
-      await saveProfile(values)
+      try {
+        await saveProfile(values)
+      } catch {
+        notify(t('errors.server'), 'error')
+        return
+      }
       notify(t('profile.savedToast'), 'success')
       navigate(destination, { replace: true })
       return

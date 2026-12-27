@@ -65,11 +65,11 @@ export default function MoneyPlannerPage() {
       setGoalError(t('planner.goalNameError'))
       return
     }
-    if (!Number.isInteger(targetNum) || targetNum < 1 || targetNum > 999999999) {
+    if (!isValidWholeRupee(goalForm.target) || targetNum < 1 || targetNum > 999999999) {
       setGoalError(t('planner.targetError'))
       return
     }
-    if (!Number.isInteger(savedNum) || savedNum < 0 || savedNum > 999999999) {
+    if (!isValidWholeRupee(goalForm.saved) || savedNum < 0 || savedNum > 999999999) {
       setGoalError(t('planner.wholeError'))
       return
     }
@@ -77,7 +77,12 @@ export default function MoneyPlannerPage() {
       addGoal({ title: goalForm.title, saved: savedNum, target: targetNum })
       notify(t('planner.goalCreated'), 'success')
     } else {
-      await updateActiveGoalAmounts(savedNum, targetNum, goalForm.title.trim())
+      try {
+        await updateActiveGoalAmounts(savedNum, targetNum, goalForm.title.trim())
+      } catch {
+        setGoalError(t('errors.server'))
+        return
+      }
       notify(t('planner.goalSaved'), 'success')
     }
     setModalMode(null)

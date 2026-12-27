@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import { DEFAULT_GOAL_TASKS } from '../data/demoChecklist'
 import { DEMO_SCHEMES, getSchemeText } from '../data/schemes'
 import { sendChatMessage } from '../services/chatService'
@@ -59,6 +59,13 @@ export function AppDataProvider({ children }) {
   )
 
   const updateActiveGoalAmounts = useCallback(async (nextSaved, nextTarget, customTitle) => {
+    // Ready for FastAPI POST /plans when VITE_USE_MOCKS=false
+    await createPlan({
+      title: customTitle ?? activeGoal.customTitle,
+      saved: nextSaved,
+      target: nextTarget,
+      budget,
+    })
     setGoals(prev =>
       prev.map(g =>
         g.id === activeGoal.id
@@ -71,13 +78,6 @@ export function AppDataProvider({ children }) {
           : g
       )
     )
-    // Ready for FastAPI POST /plans when VITE_USE_MOCKS=false
-    await createPlan({
-      title: customTitle ?? activeGoal.customTitle,
-      saved: nextSaved,
-      target: nextTarget,
-      budget,
-    }).catch(() => {})
   }, [activeGoal, budget])
 
   const addGoal = useCallback(({ title, saved, target }) => {
@@ -117,11 +117,9 @@ export function AppDataProvider({ children }) {
 
   const addSchemeToChecklist = useCallback(schemeId => {
     const scheme = DEMO_SCHEMES.find(s => s.id === schemeId)
-    if (!scheme) return { added: false }
-    let added = false
+    if (!scheme || schemeChecklists[schemeId]) return { added: false }
     setSchemeChecklists(prev => {
       if (prev[schemeId]) return prev
-      added = true
       const baseText = scheme.text.en
       return {
         ...prev,
@@ -132,7 +130,7 @@ export function AppDataProvider({ children }) {
         },
       }
     })
-    return { added: added || !schemeChecklists[schemeId] }
+    return { added: true }
   }, [schemeChecklists])
 
   const toggleSchemeChecklistItem = useCallback((schemeId, group, itemId) => {
@@ -227,6 +225,7 @@ export function AppDataProvider({ children }) {
   }, [goalTasks, customTasks, schemeChecklists, t, lang])
 
   // Unified Chat actions
+  const chatEpoch = useRef(0)
   const sendMessage = useCallback(async rawText => {
     const text = (rawText || '').trim()
     if (!text || chatLoading) return
@@ -234,6 +233,7 @@ export function AppDataProvider({ children }) {
     const displayText = sensitive ? t('chat.privacyHidden') : text
     const queryForService = sensitive ? 'scam otp warning' : text
 
+    const epoch = chatEpoch.current
     const userMsg = { id: `u-${Date.now()}`, role: 'user', text: displayText }
     setChatMessages(prev => [...prev, userMsg])
     setChatError(null)
@@ -256,6 +256,7 @@ export function AppDataProvider({ children }) {
           },
         },
       })
+      if (epoch !== chatEpoch.current) return
       setChatMessages(prev => [
         ...prev,
         {
@@ -268,9 +269,10 @@ export function AppDataProvider({ children }) {
         },
       ])
     } catch (error) {
+      if (epoch !== chatEpoch.current) return
       setChatError({ messageKey: error?.message || 'chat.failedMessage', retryText: queryForService })
     } finally {
-      setChatLoading(false)
+      if (epoch === chatEpoch.current) setChatLoading(false)
     }
   }, [chatLoading, lang, t, profile, money, budget, checklistSummary])
 
@@ -282,6 +284,7 @@ export function AppDataProvider({ children }) {
   }, [chatError, sendMessage])
 
   const clearChat = useCallback(() => {
+    chatEpoch.current += 1
     setChatMessages([])
     setChatError(null)
     setChatLoading(false)

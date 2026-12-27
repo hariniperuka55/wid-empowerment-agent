@@ -24,7 +24,27 @@ export default function SettingsPage() {
     })
     if (!ok) return
     clearChat()
-    notify(t('checklist.resetSuccess'), 'info')
+    notify(t('settings.chatCleared'), 'info')
+  }
+
+  const handleWithdraw = async () => {
+    const ok = await confirm({
+      title: t('settings.revokeConsent'),
+      message: t('settings.withdrawWarning'),
+      confirmLabel: t('settings.revokeConsent'),
+      tone: 'danger',
+    })
+    if (!ok) return
+    try {
+      await setConsent(false)
+    } catch {
+      notify(t('errors.server'), 'error')
+      return
+    }
+    resetAllDemoData()
+    logout()
+    navigate('/', { replace: true })
+    notify(t('auth.logoutSuccess'), 'info')
   }
 
   const handleDeleteDemo = async () => {
@@ -35,7 +55,12 @@ export default function SettingsPage() {
       tone: 'danger',
     })
     if (!ok) return
-    await deleteDemoAccount()
+    try {
+      await deleteDemoAccount()
+    } catch {
+      notify(t('errors.server'), 'error')
+      return
+    }
     resetAllDemoData()
     notify(t('settings.deleteSuccess'), 'success')
     navigate('/', { replace: true })
@@ -99,7 +124,7 @@ export default function SettingsPage() {
         <p style={{ color: 'var(--ink-muted)', fontSize: '14.5px', marginBottom: '14px' }}>
           {t('settings.privacyInfo')}
         </p>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+        {isAuthenticated && <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
           <span className={`sakhi-badge ${consentAccepted ? 'sakhi-badge--sage' : 'sakhi-badge--cream'}`}>
             {t('settings.consentStatus')}: {consentAccepted ? t('consent.granted') : t('consent.revoked')}
             {consentTimestamp ? ` · ${formatDate(consentTimestamp)}` : ''}
@@ -107,11 +132,11 @@ export default function SettingsPage() {
           <button
             type="button"
             className="sakhi-btn-ghost"
-            onClick={() => setConsent(!consentAccepted)}
+            onClick={handleWithdraw}
           >
             {consentAccepted ? t('settings.revokeConsent') : t('settings.grantConsent')}
           </button>
-        </div>
+        </div>}
       </section>
 
       <section className="sakhi-panel-card">
@@ -127,9 +152,9 @@ export default function SettingsPage() {
               <LogOut size={15} aria-hidden="true" /> {t('nav.logout')}
             </button>
           )}
-          <button type="button" className="sakhi-btn-danger" onClick={handleDeleteDemo}>
+          {isAuthenticated && <button type="button" className="sakhi-btn-danger" onClick={handleDeleteDemo}>
             <Trash2 size={15} aria-hidden="true" /> {t('settings.deleteAccount')}
-          </button>
+          </button>}
         </div>
       </section>
 

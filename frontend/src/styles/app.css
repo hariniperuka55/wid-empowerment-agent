@@ -1040,3 +1040,11 @@ html[data-reduced-motion='on'] .sakhi *::after {
     display: block !important;
   }
 }
+
+/* Only show the login link for the active navigation layout. */
+@media (max-width: 860px) {
+  .sakhi .site-header .header-controls .header-login { display: none; }
+}
+@media (width > 860px) {
+  .sakhi .site-header nav .nav-mobile-login { display: none; }
+}
