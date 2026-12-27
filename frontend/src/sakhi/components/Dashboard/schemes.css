@@ -1,0 +1,438 @@
+.sakhi .sakhi-schemes {
+  min-width: 0;
+}
+
+.sakhi .sakhi-schemes svg {
+  flex: none;
+}
+
+.sakhi .sakhi-schemes p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.sakhi .sakhi-schemes .sd-title {
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.sakhi .sakhi-schemes .duo,
+.sakhi .sakhi-schemes .list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 28px;
+}
+
+.sakhi .sakhi-schemes .duo section {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid #efd0ba;
+  background:
+    radial-gradient(circle at 98% 118%, rgba(255, 199, 160, 0.55) 22%, transparent 22.5%),
+    var(--peach-soft);
+  min-width: 0;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+
+.sakhi .sakhi-schemes .duo section + section {
+  border-color: #d5dbc0;
+  background:
+    radial-gradient(circle at 98% 118%, rgba(190, 202, 148, 0.45) 22%, transparent 22.5%),
+    var(--sage);
+}
+
+@media (hover: hover) {
+  .sakhi .sakhi-schemes .duo section:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.sakhi .sakhi-schemes .tag,
+.sakhi .sakhi-schemes .search,
+.sakhi .sakhi-schemes .chips,
+.sakhi .sakhi-schemes .list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sakhi .sakhi-schemes .tag {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.sakhi .sakhi-schemes .duo section + section .tag {
+  color: var(--olive-deep);
+}
+
+.sakhi .sakhi-schemes .tag .sakhi-schemes-mark {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.sakhi .sakhi-schemes .duo h3 {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 1.8vw, 25px);
+  margin: 12px 0 6px;
+  color: var(--chocolate);
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+
+.sakhi .sd:not(:lang(en)) .sakhi-schemes .duo h3 {
+  font-family: inherit;
+  line-height: 1.35;
+}
+
+.sakhi .sakhi-schemes .duo p {
+  flex: 1;
+  color: var(--ink);
+}
+
+.sakhi .sakhi-schemes .duo .view {
+  align-self: flex-start;
+  font-size: 14.5px;
+  margin-top: 18px;
+  background: var(--terracotta);
+  color: #ffffff;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+}
+
+.sakhi .sakhi-schemes .duo .view:hover {
+  background: var(--terracotta-deep);
+}
+
+.sakhi .sakhi-schemes .duo section + section .view {
+  background: var(--olive);
+}
+
+.sakhi .sakhi-schemes .duo section + section .view:hover {
+  background: var(--olive-deep);
+}
+
+.sakhi .sakhi-schemes .sd-title button,
+.sakhi .sakhi-schemes .search button,
+.sakhi .sakhi-schemes .chips button {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sakhi .sakhi-schemes .sd-title button {
+  color: var(--terracotta);
+  background: var(--cream);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  padding: 7px 13px;
+}
+
+.sakhi .sakhi-schemes .sd-title button[aria-pressed='true'] {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #ffffff;
+}
+
+.sakhi .sakhi-schemes .search,
+.sakhi .sakhi-schemes .list > div,
+.sakhi .sakhi-schemes .chips button {
+  background: var(--surface-white);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+}
+
+.sakhi .sakhi-schemes .search {
+  margin: 14px 0;
+  color: var(--ink-muted);
+  padding: 10px 14px;
+  min-width: 0;
+  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+
+.sakhi .sakhi-schemes .search:focus-within {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(155, 48, 25, 0.12);
+}
+
+.sakhi .sakhi-schemes .search input {
+  flex: 1;
+  width: 0;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  outline: none;
+  min-width: 0;
+  font-size: 15.5px;
+  color: var(--ink);
+  background: transparent;
+}
+
+.sakhi .sakhi-schemes .search button {
+  margin-left: auto;
+  color: var(--ink);
+  border-left: 1px solid var(--border-warm);
+  padding-left: 14px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.sakhi .sakhi-schemes .search button:hover {
+  color: var(--terracotta);
+}
+
+.sakhi .sakhi-schemes .chips,
+.sakhi .sakhi-schemes-options {
+  flex-wrap: wrap;
+}
+
+.sakhi .sakhi-schemes .chips button {
+  border-radius: var(--radius-sm);
+  padding: 8px 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.sakhi .sakhi-schemes .chips button:hover {
+  border-color: var(--border-strong);
+  background: var(--cream);
+}
+
+.sakhi .sakhi-schemes .chips button[aria-pressed='true'] {
+  background: var(--terracotta);
+  color: #ffffff;
+  border-color: var(--terracotta);
+  font-weight: 600;
+}
+
+.sakhi .sakhi-schemes .list {
+  gap: 12px 16px;
+}
+
+.sakhi .sakhi-schemes .list > div {
+  padding: 14px 16px;
+  gap: 12px;
+  min-width: 0;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+
+.sakhi .sakhi-schemes .list > div:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.sakhi .sakhi-schemes .list p {
+  font-size: 13.5px;
+  margin: 2px 0 0;
+}
+
+.sakhi .sakhi-schemes .list span {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: var(--peach-soft);
+  color: var(--terracotta);
+}
+
+.sakhi .sakhi-schemes .list > div:nth-child(even) span {
+  background: var(--sage);
+  color: var(--olive);
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-item {
+  flex: 1;
+  text-align: left;
+  justify-content: flex-start;
+  min-width: 0;
+  gap: 12px;
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-item > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-item b {
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-item svg:last-child {
+  margin-left: auto;
+  color: var(--ink-muted);
+}
+
+.sakhi .sakhi-schemes-options,
+.sakhi .sakhi-schemes-options label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sakhi .sakhi-schemes-options {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  background: var(--cream);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+}
+
+.sakhi .sakhi-schemes-options label {
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sakhi .sakhi-schemes-options input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--terracotta);
+  margin: 0;
+}
+
+.sakhi .sakhi-schemes-options button:not(.solid) {
+  margin-left: auto;
+  color: var(--terracotta);
+  font-size: 13.5px;
+  text-decoration: underline;
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-mark {
+  padding: 8px;
+  color: var(--terracotta);
+  border-radius: var(--radius-sm);
+  flex: none;
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-mark:hover {
+  background: var(--peach-soft);
+}
+
+.sakhi .sakhi-schemes .sakhi-schemes-mark[aria-pressed='true'] {
+  color: var(--terracotta-deep);
+}
+
+.sakhi .sakhi-schemes-empty {
+  padding: 36px 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+  text-align: center;
+}
+
+.sakhi .sakhi-schemes-empty button {
+  margin: 14px auto 0;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-white);
+  border: 1px solid var(--border-strong);
+  color: var(--terracotta);
+  font-size: 14px;
+}
+
+.sakhi dialog.sakhi-schemes-detail {
+  max-height: 90dvh;
+  width: min(540px, 94vw);
+  overflow: auto;
+  line-height: 1.55;
+}
+
+.sakhi .sakhi-schemes-detail h2 {
+  font-size: clamp(22px, 2.8vw, 28px);
+  padding-right: 36px;
+  margin-bottom: 12px;
+}
+
+.sakhi .sakhi-schemes-detail b {
+  display: block;
+  margin-top: 16px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--terracotta);
+}
+
+.sakhi .sakhi-schemes-detail:not(:lang(en)) b {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.sakhi .sakhi-schemes-detail p {
+  margin: 5px 0 0;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.sakhi .sakhi-schemes-detail .solid {
+  margin-top: 16px;
+}
+
+.sakhi .sakhi-schemes-note {
+  background: var(--peach-soft);
+  border: 1px solid #ecc6ad;
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 13.5px !important;
+  color: var(--terracotta-deep) !important;
+}
+
+.sakhi .sakhi-schemes-detail .sakhi-schemes-options {
+  margin-top: 12px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.sakhi .sakhi-schemes-detail .solid[aria-pressed='false'] {
+  opacity: 0.65;
+}
+
+@media (max-width: 1050px) {
+  .sakhi .sakhi-schemes .list,
+  .sakhi .sakhi-schemes .duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .sakhi .sakhi-schemes .search {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+
+  .sakhi .sakhi-schemes .search button {
+    padding-left: 10px;
+    gap: 5px;
+    font-size: 13.5px;
+  }
+
+  .sakhi .sakhi-schemes .chips button {
+    padding: 7px 12px;
+    font-size: 13.5px;
+  }
+
+  .sakhi .sakhi-schemes .list > div {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .sakhi .sakhi-schemes .list span {
+    width: 38px;
+    height: 38px;
+  }
+
+  .sakhi .sakhi-schemes .duo section {
+    padding: 18px;
+  }
+}
